@@ -9,12 +9,14 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Content\
 
 final class DeleteContentHandler
 {
-    public function __construct(
+    private SearchHandler $searchHandler;
+    public function __construct(SearchHandler $searchHandler)
+    {
         /**
          * @readonly
          */
-        private SearchHandler $searchHandler,
-    ) {}
+        $this->searchHandler = $searchHandler;
+    }
 
     public function __invoke(DeleteContent $message): void
     {

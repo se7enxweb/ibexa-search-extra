@@ -11,28 +11,36 @@ use Psr\Log\NullLogger;
 
 final class TextResolver
 {
+    private UrlResolver $urlResolver;
+    private SourceFetcher $sourceFetcher;
+    private TextExtractor $textExtractor;
+    private ?LoggerInterface $logger = null;
     /** @var array<int, array<string, array<string, array<int, string>|string>>> */
     private array $cache = [];
 
     public function __construct(
-        /**
-         * @readonly
-         */
-        private UrlResolver $urlResolver,
-        /**
-         * @readonly
-         */
-        private SourceFetcher $sourceFetcher,
-        /**
-         * @readonly
-         */
-        private TextExtractor $textExtractor,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        UrlResolver $urlResolver,
+        SourceFetcher $sourceFetcher,
+        TextExtractor $textExtractor,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->urlResolver = $urlResolver;
+        /**
+         * @readonly
+         */
+        $this->sourceFetcher = $sourceFetcher;
+        /**
+         * @readonly
+         */
+        $this->textExtractor = $textExtractor;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 

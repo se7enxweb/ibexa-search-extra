@@ -6,14 +6,17 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Co
 
 final class PublishVersion
 {
-    public function __construct(
+    public int $contentId;
+    public int $versionNo;
+    public function __construct(int $contentId, int $versionNo)
+    {
         /**
          * @readonly
          */
-        public int $contentId,
+        $this->contentId = $contentId;
         /**
          * @readonly
          */
-        public int $versionNo,
-    ) {}
+        $this->versionNo = $versionNo;
+    }
 }

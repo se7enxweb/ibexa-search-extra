@@ -25,12 +25,14 @@ use const XML_TEXT_NODE;
 
 class NativeTextExtractor extends TextExtractor
 {
-    public function __construct(
+    private ConfigResolver $configResolver;
+    public function __construct(ConfigResolver $configResolver)
+    {
         /**
          * @readonly
          */
-        private ConfigResolver $configResolver,
-    ) {}
+        $this->configResolver = $configResolver;
+    }
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
@@ -77,7 +79,7 @@ class NativeTextExtractor extends TextExtractor
                 return $textArray;
             }
 
-            foreach ($node->childNodes as $childNode) {
+            foreach ($node->childNodes ?? [] as $childNode) {
                 $this->recursiveExtractTextArray($childNode, $textArray, $config);
             }
         }

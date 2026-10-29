@@ -10,16 +10,19 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\User\Bef
 
 final class BeforeUnAssignUserFromUserGroupHandler
 {
-    public function __construct(
+    private LocationHandler $locationHandler;
+    private SearchHandler $searchHandler;
+    public function __construct(LocationHandler $locationHandler, SearchHandler $searchHandler)
+    {
         /**
          * @readonly
          */
-        private LocationHandler $locationHandler,
+        $this->locationHandler = $locationHandler;
         /**
          * @readonly
          */
-        private SearchHandler $searchHandler,
-    ) {}
+        $this->searchHandler = $searchHandler;
+    }
 
     public function __invoke(BeforeUnAssignUserFromUserGroup $message): void
     {

@@ -12,12 +12,13 @@ use Netgen\IbexaSearchExtra\Core\Search\Elasticsearch\DocumentMapper\LocationFie
 
 final class LocationVisibilityFieldMapper extends LocationFieldMapper
 {
-    public function __construct(
+    private ContentHandler $contentHandler;
+    public function __construct(ContentHandler $contentHandler)
+    {
         /**
          * @readonly
          */
-        private ContentHandler $contentHandler,
-    ) {
+        $this->contentHandler = $contentHandler;
     }
 
     public function accept(SPILocation $location): bool

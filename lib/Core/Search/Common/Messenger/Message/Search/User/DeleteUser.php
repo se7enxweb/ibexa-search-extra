@@ -6,21 +6,28 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Us
 
 final class DeleteUser
 {
+    public int $contentId;
+    /**
+     * @var int[]
+     */
+    public array $locationIds;
+    public ?int $mainLocationParentLocationId;
     /**
      * @param int[] $locationIds
      */
-    public function __construct(
+    public function __construct(int $contentId, array $locationIds, ?int $mainLocationParentLocationId)
+    {
         /**
          * @readonly
          */
-        public int $contentId,
+        $this->contentId = $contentId;
         /**
          * @readonly
          */
-        public array $locationIds,
+        $this->locationIds = $locationIds;
         /**
          * @readonly
          */
-        public ?int $mainLocationParentLocationId,
-    ) {}
+        $this->mainLocationParentLocationId = $mainLocationParentLocationId;
+    }
 }

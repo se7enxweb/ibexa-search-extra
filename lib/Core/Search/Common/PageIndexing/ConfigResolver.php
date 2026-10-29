@@ -13,19 +13,25 @@ use function in_array;
 
 class ConfigResolver
 {
+    private LocationHandler $locationHandler;
+    /**
+     * @var array<string, mixed>
+     */
+    private array $configuration;
     /**
      * @param array<string, mixed> $configuration
      */
-    public function __construct(
+    public function __construct(LocationHandler $locationHandler, array $configuration)
+    {
         /**
          * @readonly
          */
-        private LocationHandler $locationHandler,
+        $this->locationHandler = $locationHandler;
         /**
          * @readonly
          */
-        private array $configuration,
-    ) {}
+        $this->configuration = $configuration;
+    }
 
     /**
      * @throws \Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing\Exception\MissingConfigException

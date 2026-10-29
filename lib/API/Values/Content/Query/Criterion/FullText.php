@@ -86,8 +86,9 @@ class FullText extends Criterion implements FulltextSpellcheck
 
     /**
      * @param array<string, mixed> $properties
+     * @param mixed $value
      */
-    public function __construct(mixed $value, array $properties = [])
+    public function __construct($value, array $properties = [])
     {
         parent::__construct(null, Operator::LIKE, $value);
 

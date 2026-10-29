@@ -18,25 +18,33 @@ use function sprintf;
 
 final class DeleteTranslationHandler
 {
+    private ContentHandler $contentHandler;
+    private LocationHandler $locationHandler;
+    private SearchHandler $searchHandler;
+    private ?LoggerInterface $logger = null;
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentHandler $contentHandler,
-        /**
-         * @readonly
-         */
-        private LocationHandler $locationHandler,
-        /**
-         * @readonly
-         */
-        private SearchHandler $searchHandler,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        ContentHandler $contentHandler,
+        LocationHandler $locationHandler,
+        SearchHandler $searchHandler,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->contentHandler = $contentHandler;
+        /**
+         * @readonly
+         */
+        $this->locationHandler = $locationHandler;
+        /**
+         * @readonly
+         */
+        $this->searchHandler = $searchHandler;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 
@@ -46,11 +54,11 @@ final class DeleteTranslationHandler
             $contentInfo = $this->contentHandler->loadContentInfo(
                 $message->contentId,
             );
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Content #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $message->contentId,
                 ),
             );
@@ -74,11 +82,11 @@ final class DeleteTranslationHandler
                 $contentInfo->id,
                 $contentInfo->currentVersionNo,
             );
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Content #%d in version %d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $message->contentId,
                     $contentInfo->currentVersionNo,
                 ),

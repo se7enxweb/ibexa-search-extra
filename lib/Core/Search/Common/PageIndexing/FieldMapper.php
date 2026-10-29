@@ -13,20 +13,24 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing\Exception\MissingCon
 
 final class FieldMapper
 {
-    public function __construct(
+    private TextResolver $textResolver;
+    private ContentTypeHandler $contentTypeHandler;
+    private ConfigResolver $configResolver;
+    public function __construct(TextResolver $textResolver, ContentTypeHandler $contentTypeHandler, ConfigResolver $configResolver)
+    {
         /**
          * @readonly
          */
-        private TextResolver $textResolver,
+        $this->textResolver = $textResolver;
         /**
          * @readonly
          */
-        private ContentTypeHandler $contentTypeHandler,
+        $this->contentTypeHandler = $contentTypeHandler;
         /**
          * @readonly
          */
-        private ConfigResolver $configResolver,
-    ) {}
+        $this->configResolver = $configResolver;
+    }
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
@@ -39,7 +43,7 @@ final class FieldMapper
 
         try {
             $config = $this->configResolver->resolveConfig($contentInfo, $languageCode);
-        } catch (MissingConfigException|NotFoundException) {
+        } catch (MissingConfigException|NotFoundException $exception) {
             return [];
         }
 

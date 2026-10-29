@@ -10,16 +10,19 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\S
 
 final class RevealContentHandler
 {
-    public function __construct(
+    private LocationHandler $locationHandler;
+    private SubtreeIndexer $subtreeIndexer;
+    public function __construct(LocationHandler $locationHandler, SubtreeIndexer $subtreeIndexer)
+    {
         /**
          * @readonly
          */
-        private LocationHandler $locationHandler,
+        $this->locationHandler = $locationHandler;
         /**
          * @readonly
          */
-        private SubtreeIndexer $subtreeIndexer,
-    ) {}
+        $this->subtreeIndexer = $subtreeIndexer;
+    }
 
     public function __invoke(RevealContent $message): void
     {

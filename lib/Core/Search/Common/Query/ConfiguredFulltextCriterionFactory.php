@@ -9,12 +9,13 @@ use OutOfBoundsException;
 
 final class ConfiguredFulltextCriterionFactory
 {
-    public function __construct(
+    private array $boostConfiguration;
+    public function __construct(array $boostConfiguration)
+    {
         /**
          * @readonly
          */
-        private array $boostConfiguration,
-    ) {
+        $this->boostConfiguration = $boostConfiguration;
     }
 
     public function create(string $value, string $name = 'default'): FullText

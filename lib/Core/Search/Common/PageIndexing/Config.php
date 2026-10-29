@@ -6,28 +6,38 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing;
 
 final class Config
 {
+    private string $siteaccess;
+    /**
+     * @var string[]
+     */
+    private array $allowedContentTypes;
+    /**
+     * @var array<string, array<int, string>>
+     */
+    private array $fields;
+    private ?string $host;
     /**
      * @param string[] $allowedContentTypes
      * @param array<string, array<int, string>> $fields
      */
-    public function __construct(
+    public function __construct(string $siteaccess, array $allowedContentTypes, array $fields, ?string $host)
+    {
         /**
          * @readonly
          */
-        private string $siteaccess,
+        $this->siteaccess = $siteaccess;
         /**
          * @readonly
          */
-        private array $allowedContentTypes,
+        $this->allowedContentTypes = $allowedContentTypes;
         /**
          * @readonly
          */
-        private array $fields,
+        $this->fields = $fields;
         /**
          * @readonly
          */
-        private ?string $host,
-    ) {
+        $this->host = $host;
     }
 
     public function getSiteaccess(): string

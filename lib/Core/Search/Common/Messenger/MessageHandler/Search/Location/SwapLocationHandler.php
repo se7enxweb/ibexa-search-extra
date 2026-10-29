@@ -16,25 +16,33 @@ use function sprintf;
 
 final class SwapLocationHandler
 {
+    private ContentHandler $contentHandler;
+    private LocationHandler $locationHandler;
+    private SearchHandler $searchHandler;
+    private ?LoggerInterface $logger = null;
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentHandler $contentHandler,
-        /**
-         * @readonly
-         */
-        private LocationHandler $locationHandler,
-        /**
-         * @readonly
-         */
-        private SearchHandler $searchHandler,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        ContentHandler $contentHandler,
+        LocationHandler $locationHandler,
+        SearchHandler $searchHandler,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->contentHandler = $contentHandler;
+        /**
+         * @readonly
+         */
+        $this->locationHandler = $locationHandler;
+        /**
+         * @readonly
+         */
+        $this->searchHandler = $searchHandler;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 
@@ -58,11 +66,11 @@ final class SwapLocationHandler
                 $contentId,
                 $this->contentHandler->loadContentInfo($contentId)->currentVersionNo,
             );
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Content #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $contentId,
                 ),
             );
@@ -74,11 +82,11 @@ final class SwapLocationHandler
 
         try {
             $location = $this->locationHandler->load($locationId);
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Location #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $locationId,
                 ),
             );

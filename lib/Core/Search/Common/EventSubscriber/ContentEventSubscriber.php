@@ -25,12 +25,14 @@ use Throwable;
 
 class ContentEventSubscriber implements EventSubscriberInterface
 {
-    public function __construct(
+    private MessageBusInterface $messageBus;
+    public function __construct(MessageBusInterface $messageBus)
+    {
         /**
          * @readonly
          */
-        private MessageBusInterface $messageBus,
-    ) {}
+        $this->messageBus = $messageBus;
+    }
 
     public static function getSubscribedEvents(): array
     {
@@ -59,8 +61,8 @@ class ContentEventSubscriber implements EventSubscriberInterface
     public function onBeforeDeleteContent(BeforeDeleteContentEvent $event): void
     {
         try {
-            $event->getContentInfo()->getMainLocation()?->parentLocationId;
-        } catch (Throwable) {
+            ($nullsafeVariable1 = $event->getContentInfo()->getMainLocation()) ? $nullsafeVariable1->parentLocationId : null;
+        } catch (Throwable $exception) {
             // does nothing
         }
     }
@@ -68,8 +70,8 @@ class ContentEventSubscriber implements EventSubscriberInterface
     public function onDeleteContent(DeleteContentEvent $event): void
     {
         try {
-            $mainLocationParentLocationId = $event->getContentInfo()->getMainLocation()?->parentLocationId;
-        } catch (Throwable) {
+            $mainLocationParentLocationId = ($nullsafeVariable2 = $event->getContentInfo()->getMainLocation()) ? $nullsafeVariable2->parentLocationId : null;
+        } catch (Throwable $exception) {
             $mainLocationParentLocationId = null;
         }
 

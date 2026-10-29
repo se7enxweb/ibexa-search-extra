@@ -14,12 +14,14 @@ use Symfony\Component\Messenger\MessageBusInterface;
 
 class TrashEventSubscriber implements EventSubscriberInterface
 {
-    public function __construct(
+    private MessageBusInterface $messageBus;
+    public function __construct(MessageBusInterface $messageBus)
+    {
         /**
          * @readonly
          */
-        private MessageBusInterface $messageBus,
-    ) {}
+        $this->messageBus = $messageBus;
+    }
 
     public static function getSubscribedEvents(): array
     {

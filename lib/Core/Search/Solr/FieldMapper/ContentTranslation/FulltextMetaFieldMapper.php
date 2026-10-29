@@ -21,23 +21,30 @@ use function sprintf;
 
 class FulltextMetaFieldMapper extends ContentTranslationFieldMapper
 {
+    private ContentTypeHandler $contentTypeHandler;
+    private FieldRegistry $fieldRegistry;
+    /**
+     * @var array<string, array<string>>
+     */
+    private array $metaFieldMap;
     /**
      * @param array<string, array<string>> $metaFieldMap
      */
-    public function __construct(
+    public function __construct(ContentTypeHandler $contentTypeHandler, FieldRegistry $fieldRegistry, array $metaFieldMap)
+    {
         /**
          * @readonly
          */
-        private ContentTypeHandler $contentTypeHandler,
+        $this->contentTypeHandler = $contentTypeHandler;
         /**
          * @readonly
          */
-        private FieldRegistry $fieldRegistry,
+        $this->fieldRegistry = $fieldRegistry;
         /**
          * @readonly
          */
-        private array $metaFieldMap,
-    ) {}
+        $this->metaFieldMap = $metaFieldMap;
+    }
 
     /**
      * @param string $languageCode
@@ -53,7 +60,7 @@ class FulltextMetaFieldMapper extends ContentTranslationFieldMapper
 
         try {
             $contentType = $this->contentTypeHandler->load($content->versionInfo->contentInfo->contentTypeId);
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             return $fields;
         }
 
@@ -104,7 +111,7 @@ class FulltextMetaFieldMapper extends ContentTranslationFieldMapper
     private function appendField(
         array &$fields,
         Field $indexField,
-        array $metaFieldNames,
+        array $metaFieldNames
     ): void {
         foreach ($metaFieldNames as $fieldName) {
             $fields[] = new Field(

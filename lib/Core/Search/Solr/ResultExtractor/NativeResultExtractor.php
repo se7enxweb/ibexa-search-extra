@@ -42,7 +42,7 @@ final class NativeResultExtractor extends ResultExtractor
         array $facetBuilders = [],
         array $aggregations = [],
         array $languageFilter = [],
-        ?Spellcheck $spellcheck = null,
+        ?Spellcheck $spellcheck = null
     ): SearchResult {
         return $this->nativeResultExtractor->extract(
             $data,

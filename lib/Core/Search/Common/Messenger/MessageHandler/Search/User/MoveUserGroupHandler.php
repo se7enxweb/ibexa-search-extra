@@ -15,21 +15,27 @@ use function sprintf;
 
 final class MoveUserGroupHandler
 {
+    private ContentHandler $contentHandler;
+    private SubtreeIndexer $subtreeIndexer;
+    private ?LoggerInterface $logger = null;
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentHandler $contentHandler,
-        /**
-         * @readonly
-         */
-        private SubtreeIndexer $subtreeIndexer,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        ContentHandler $contentHandler,
+        SubtreeIndexer $subtreeIndexer,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->contentHandler = $contentHandler;
+        /**
+         * @readonly
+         */
+        $this->subtreeIndexer = $subtreeIndexer;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 
@@ -39,11 +45,11 @@ final class MoveUserGroupHandler
             $userGroupContentInfo = $this->contentHandler->loadContentInfo(
                 $message->contentId,
             );
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Content #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $message->contentId,
                 ),
             );

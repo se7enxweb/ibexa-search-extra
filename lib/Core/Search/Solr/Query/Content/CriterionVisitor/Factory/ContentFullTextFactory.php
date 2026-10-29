@@ -13,24 +13,29 @@ use QueryTranslator\Languages\Galach\Tokenizer;
 
 final class ContentFullTextFactory
 {
-    public function __construct(
+    private Tokenizer $tokenizer;
+    private Parser $parser;
+    private ExtendedDisMax $generator;
+    private Handler $contentTypeHandler;
+    public function __construct(Tokenizer $tokenizer, Parser $parser, ExtendedDisMax $generator, Handler $contentTypeHandler)
+    {
         /**
          * @readonly
          */
-        private Tokenizer $tokenizer,
+        $this->tokenizer = $tokenizer;
         /**
          * @readonly
          */
-        private Parser $parser,
+        $this->parser = $parser;
         /**
          * @readonly
          */
-        private ExtendedDisMax $generator,
+        $this->generator = $generator;
         /**
          * @readonly
          */
-        private Handler $contentTypeHandler,
-    ) {}
+        $this->contentTypeHandler = $contentTypeHandler;
+    }
 
     public function createCriterionVisitor(): CriterionVisitor
     {

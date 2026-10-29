@@ -12,16 +12,19 @@ use Symfony\Component\Routing\RouterInterface;
 
 final class SiteUrlResolver extends UrlResolver
 {
-    public function __construct(
+    private RouterInterface $router;
+    private ConfigResolver $configResolver;
+    public function __construct(RouterInterface $router, ConfigResolver $configResolver)
+    {
         /**
          * @readonly
          */
-        private RouterInterface $router,
+        $this->router = $router;
         /**
          * @readonly
          */
-        private ConfigResolver $configResolver,
-    ) {}
+        $this->configResolver = $configResolver;
+    }
 
     /**
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException

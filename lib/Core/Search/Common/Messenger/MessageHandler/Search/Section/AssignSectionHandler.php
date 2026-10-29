@@ -15,21 +15,27 @@ use function sprintf;
 
 final class AssignSectionHandler
 {
+    private ContentHandler $contentHandler;
+    private SearchHandler $searchHandler;
+    private ?LoggerInterface $logger = null;
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentHandler $contentHandler,
-        /**
-         * @readonly
-         */
-        private SearchHandler $searchHandler,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        ContentHandler $contentHandler,
+        SearchHandler $searchHandler,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->contentHandler = $contentHandler;
+        /**
+         * @readonly
+         */
+        $this->searchHandler = $searchHandler;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 
@@ -40,11 +46,11 @@ final class AssignSectionHandler
                 $message->contentId,
                 $this->contentHandler->loadContentInfo($message->contentId)->currentVersionNo,
             );
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Content #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $message->contentId,
                 ),
             );

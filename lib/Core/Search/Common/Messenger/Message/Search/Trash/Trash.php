@@ -6,22 +6,27 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Tr
 
 final class Trash
 {
-    public function __construct(
+    public int $locationId;
+    public int $parentLocationId;
+    public int $contentId;
+    public bool $isContentDeleted;
+    public function __construct(int $locationId, int $parentLocationId, int $contentId, bool $isContentDeleted)
+    {
         /**
          * @readonly
          */
-        public int $locationId,
+        $this->locationId = $locationId;
         /**
          * @readonly
          */
-        public int $parentLocationId,
+        $this->parentLocationId = $parentLocationId;
         /**
          * @readonly
          */
-        public int $contentId,
+        $this->contentId = $contentId;
         /**
          * @readonly
          */
-        public bool $isContentDeleted,
-    ) {}
+        $this->isContentDeleted = $isContentDeleted;
+    }
 }

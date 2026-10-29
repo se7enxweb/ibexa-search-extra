@@ -23,6 +23,13 @@ use function explode;
 
 class IndexPagesCommand extends Command
 {
+    private ContentService $contentService;
+    private SearchHandler $searchHandler;
+    private PersistenceHandler $persistenceHandler;
+    /**
+     * @var array<string, mixed>
+     */
+    private array $sitesConfig;
     protected static $defaultName = 'netgen-search-extra:index-pages';
     private SymfonyStyle $style;
 
@@ -30,23 +37,27 @@ class IndexPagesCommand extends Command
      * @param array<string, mixed> $sitesConfig
      */
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentService $contentService,
-        /**
-         * @readonly
-         */
-        private SearchHandler $searchHandler,
-        /**
-         * @readonly
-         */
-        private PersistenceHandler $persistenceHandler,
-        /**
-         * @readonly
-         */
-        private array $sitesConfig,
+        ContentService $contentService,
+        SearchHandler $searchHandler,
+        PersistenceHandler $persistenceHandler,
+        array $sitesConfig
     ) {
+        /**
+         * @readonly
+         */
+        $this->contentService = $contentService;
+        /**
+         * @readonly
+         */
+        $this->searchHandler = $searchHandler;
+        /**
+         * @readonly
+         */
+        $this->persistenceHandler = $persistenceHandler;
+        /**
+         * @readonly
+         */
+        $this->sitesConfig = $sitesConfig;
         parent::__construct($this::$defaultName);
     }
 

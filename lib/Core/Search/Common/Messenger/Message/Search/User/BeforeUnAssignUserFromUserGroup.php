@@ -6,10 +6,12 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Us
 
 final class BeforeUnAssignUserFromUserGroup
 {
-    public function __construct(
+    public int $contentId;
+    public function __construct(int $contentId)
+    {
         /**
          * @readonly
          */
-        public int $contentId,
-    ) {}
+        $this->contentId = $contentId;
+    }
 }

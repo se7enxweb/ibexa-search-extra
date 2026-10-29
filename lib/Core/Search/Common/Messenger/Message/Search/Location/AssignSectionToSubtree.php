@@ -6,10 +6,12 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 
 final class AssignSectionToSubtree
 {
-    public function __construct(
+    public int $locationId;
+    public function __construct(int $locationId)
+    {
         /**
          * @readonly
          */
-        public int $locationId,
-    ) {}
+        $this->locationId = $locationId;
+    }
 }

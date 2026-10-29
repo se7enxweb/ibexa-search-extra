@@ -9,12 +9,14 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\S
 
 final class AssignSectionToSubtreeHandler
 {
-    public function __construct(
+    private SubtreeIndexer $subtreeIndexer;
+    public function __construct(SubtreeIndexer $subtreeIndexer)
+    {
         /**
          * @readonly
          */
-        private SubtreeIndexer $subtreeIndexer,
-    ) {}
+        $this->subtreeIndexer = $subtreeIndexer;
+    }
 
     public function __invoke(AssignSectionToSubtree $message): void
     {

@@ -10,16 +10,19 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing\FieldMapper;
 
 class PageFieldMapper extends ContentTranslationFieldMapper
 {
-    public function __construct(
+    private FieldMapper $fieldMapper;
+    private bool $isEnabled;
+    public function __construct(FieldMapper $fieldMapper, bool $isEnabled)
+    {
         /**
          * @readonly
          */
-        private FieldMapper $fieldMapper,
+        $this->fieldMapper = $fieldMapper;
         /**
          * @readonly
          */
-        private bool $isEnabled,
-    ) {}
+        $this->isEnabled = $isEnabled;
+    }
 
     public function accept(Content $content, $languageCode): bool
     {

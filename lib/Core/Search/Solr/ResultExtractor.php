@@ -32,7 +32,7 @@ abstract class ResultExtractor extends BaseResultExtractor
         array $aggregations = [],
         array $languageFilter = [],
         ?Spellcheck $spellcheck = null,
-        ?Query $query = null,
+        ?Query $query = null
     ): SearchResult {
         $searchResult = $this->extractSearchResult(
             $data,
@@ -86,7 +86,7 @@ abstract class ResultExtractor extends BaseResultExtractor
         array $facetBuilders = [],
         array $aggregations = [],
         array $languageFilter = [],
-        ?Spellcheck $spellcheck = null,
+        ?Spellcheck $spellcheck = null
     ): SearchResult;
 
     /**

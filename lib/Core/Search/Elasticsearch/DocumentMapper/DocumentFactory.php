@@ -15,40 +15,49 @@ use function iterator_to_array;
 
 class DocumentFactory implements DocumentFactoryInterface
 {
-    public function __construct(
+    private DocumentFactoryInterface $innerDocumentFactory;
+    private ContentHandler $contentHandler;
+    private ContentFieldMapper $contentFieldMapper;
+    private LocationFieldMapper $locationFieldMapper;
+    private ContentTranslationFieldMapper $contentTranslationFieldMapper;
+    private LocationTranslationFieldMapper $locationTranslationFieldMapper;
+    private BlockFieldMapper $blockFieldMapper;
+    private BlockTranslationFieldMapper $blockTranslationMapper;
+    public function __construct(DocumentFactoryInterface $innerDocumentFactory, ContentHandler $contentHandler, ContentFieldMapper $contentFieldMapper, LocationFieldMapper $locationFieldMapper, ContentTranslationFieldMapper $contentTranslationFieldMapper, LocationTranslationFieldMapper $locationTranslationFieldMapper, BlockFieldMapper $blockFieldMapper, BlockTranslationFieldMapper $blockTranslationMapper)
+    {
         /**
          * @readonly
          */
-        private DocumentFactoryInterface $innerDocumentFactory,
+        $this->innerDocumentFactory = $innerDocumentFactory;
         /**
          * @readonly
          */
-        private ContentHandler $contentHandler,
+        $this->contentHandler = $contentHandler;
         /**
          * @readonly
          */
-        private ContentFieldMapper $contentFieldMapper,
+        $this->contentFieldMapper = $contentFieldMapper;
         /**
          * @readonly
          */
-        private LocationFieldMapper $locationFieldMapper,
+        $this->locationFieldMapper = $locationFieldMapper;
         /**
          * @readonly
          */
-        private ContentTranslationFieldMapper $contentTranslationFieldMapper,
+        $this->contentTranslationFieldMapper = $contentTranslationFieldMapper;
         /**
          * @readonly
          */
-        private LocationTranslationFieldMapper $locationTranslationFieldMapper,
+        $this->locationTranslationFieldMapper = $locationTranslationFieldMapper;
         /**
          * @readonly
          */
-        private BlockFieldMapper $blockFieldMapper,
+        $this->blockFieldMapper = $blockFieldMapper;
         /**
          * @readonly
          */
-        private BlockTranslationFieldMapper $blockTranslationMapper,
-    ) {}
+        $this->blockTranslationMapper = $blockTranslationMapper;
+    }
 
     public function fromContent(Content $content): Iterator
     {

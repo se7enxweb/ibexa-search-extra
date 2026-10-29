@@ -6,22 +6,27 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 
 final class SwapLocation
 {
-    public function __construct(
+    public int $location1Id;
+    public int $content1Id;
+    public int $location2Id;
+    public int $content2Id;
+    public function __construct(int $location1Id, int $content1Id, int $location2Id, int $content2Id)
+    {
         /**
          * @readonly
          */
-        public int $location1Id,
+        $this->location1Id = $location1Id;
         /**
          * @readonly
          */
-        public int $content1Id,
+        $this->content1Id = $content1Id;
         /**
          * @readonly
          */
-        public int $location2Id,
+        $this->location2Id = $location2Id;
         /**
          * @readonly
          */
-        public int $content2Id,
-    ) {}
+        $this->content2Id = $content2Id;
+    }
 }

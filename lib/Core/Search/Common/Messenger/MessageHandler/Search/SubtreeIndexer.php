@@ -16,25 +16,33 @@ use function sprintf;
 
 final class SubtreeIndexer
 {
+    private ContentHandler $contentHandler;
+    private LocationHandler $locationHandler;
+    protected SearchHandler $searchHandler;
+    private ?LoggerInterface $logger = null;
     public function __construct(
-        /**
-         * @readonly
-         */
-        private ContentHandler $contentHandler,
-        /**
-         * @readonly
-         */
-        private LocationHandler $locationHandler,
-        /**
-         * @readonly
-         */
-        protected SearchHandler $searchHandler,
-        /**
-         * @readonly
-         */
-        private ?LoggerInterface $logger = null
+        ContentHandler $contentHandler,
+        LocationHandler $locationHandler,
+        SearchHandler $searchHandler,
+        ?LoggerInterface $logger = null
     )
     {
+        /**
+         * @readonly
+         */
+        $this->contentHandler = $contentHandler;
+        /**
+         * @readonly
+         */
+        $this->locationHandler = $locationHandler;
+        /**
+         * @readonly
+         */
+        $this->searchHandler = $searchHandler;
+        /**
+         * @readonly
+         */
+        $this->logger = $logger;
         $this->logger = $logger ?? new NullLogger();
     }
 
@@ -42,11 +50,11 @@ final class SubtreeIndexer
     {
         try {
             $subtreeIds = $this->locationHandler->loadSubtreeIds($locationId);
-        } catch (NotFoundException) {
+        } catch (NotFoundException $exception) {
             $this->logger->info(
                 sprintf(
                     '%s: Location #%d is gone, aborting',
-                    $this::class,
+                    get_class($this),
                     $locationId,
                 ),
             );
@@ -62,11 +70,11 @@ final class SubtreeIndexer
             try {
                 $location = $this->locationHandler->load($subtreeLocationId);
                 $this->searchHandler->indexLocation($location);
-            } catch (NotFoundException) {
+            } catch (NotFoundException $exception) {
                 $this->logger->info(
                     sprintf(
                         '%s: Subtree Location #%d is gone, continuing',
-                        $this::class,
+                        get_class($this),
                         $subtreeLocationId,
                     ),
                 );
@@ -84,7 +92,7 @@ final class SubtreeIndexer
                 $this->logger->info(
                     sprintf(
                         '%s: Subtree Location Content #%d is gone, continuing',
-                        $this::class,
+                        get_class($this),
                         $contentId,
                     ),
                 );
@@ -98,11 +106,11 @@ final class SubtreeIndexer
                     $contentInfoList[$contentId]->currentVersionNo,
                 );
                 $this->searchHandler->indexContent($content);
-            } catch (NotFoundException) {
+            } catch (NotFoundException $exception) {
                 $this->logger->info(
                     sprintf(
                         '%s: Subtree Location Content #%d in version %d is gone, continuing',
-                        $this::class,
+                        get_class($this),
                         $contentId,
                         $contentInfoList[$contentId]->currentVersionNo,
                     ),

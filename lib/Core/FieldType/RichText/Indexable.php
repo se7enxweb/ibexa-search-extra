@@ -79,7 +79,7 @@ final class Indexable implements IndexableInterface
         $text = '';
 
         if ($node->childNodes !== null && $node->childNodes->length > 0) {
-            foreach ($node->childNodes as $child) {
+            foreach ($node->childNodes ?? [] as $child) {
                 $text .= $this->extractText($child);
             }
         } else {

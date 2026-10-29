@@ -9,12 +9,14 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\U
 
 final class AssignUserToUserGroupHandler
 {
-    public function __construct(
+    private UserContentWithLocationIndexer $userContentWithLocationIndexer;
+    public function __construct(UserContentWithLocationIndexer $userContentWithLocationIndexer)
+    {
         /**
          * @readonly
          */
-        private UserContentWithLocationIndexer $userContentWithLocationIndexer,
-    ) {}
+        $this->userContentWithLocationIndexer = $userContentWithLocationIndexer;
+    }
 
     public function __invoke(AssignUserToUserGroup $message): void
     {

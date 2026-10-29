@@ -58,8 +58,9 @@ final class LoadingResultExtractor extends ResultExtractor
      *
      * @throws \RuntimeException If search $hit could not be handled
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * @return \Ibexa\Contracts\Core\Persistence\Content\ContentInfo|\Ibexa\Contracts\Core\Persistence\Content\Location
      */
-    public function extractHit($hit): ContentInfo|Location
+    public function extractHit($hit)
     {
         if ($hit->document_type_id === 'content') {
             return $this->contentHandler->loadContentInfo($hit->content_id_id);
@@ -79,7 +80,7 @@ final class LoadingResultExtractor extends ResultExtractor
         array $facetBuilders = [],
         array $aggregations = [],
         array $languageFilter = [],
-        ?Spellcheck $spellcheck = null,
+        ?Spellcheck $spellcheck = null
     ): APISearchResult {
         $searchResult = $this->nativeResultExtractor->extract(
             $data,

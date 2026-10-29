@@ -30,12 +30,14 @@ use Throwable;
 
 class UserEventSubscriber implements EventSubscriberInterface
 {
-    public function __construct(
+    private MessageBusInterface $messageBus;
+    public function __construct(MessageBusInterface $messageBus)
+    {
         /**
          * @readonly
          */
-        private MessageBusInterface $messageBus,
-    ) {}
+        $this->messageBus = $messageBus;
+    }
 
     public static function getSubscribedEvents(): array
     {
@@ -74,8 +76,8 @@ class UserEventSubscriber implements EventSubscriberInterface
     public function onDeleteUser(DeleteUserEvent $event): void
     {
         try {
-            $mainLocationParentLocationId = $event->getUser()->contentInfo->getMainLocation()?->parentLocationId;
-        } catch (Throwable) {
+            $mainLocationParentLocationId = ($nullsafeVariable1 = $event->getUser()->contentInfo->getMainLocation()) ? $nullsafeVariable1->parentLocationId : null;
+        } catch (Throwable $exception) {
             $mainLocationParentLocationId = null;
         }
 
@@ -91,8 +93,8 @@ class UserEventSubscriber implements EventSubscriberInterface
     public function onDeleteUserGroup(DeleteUserGroupEvent $event): void
     {
         try {
-            $mainLocationParentLocationId = $event->getUserGroup()->contentInfo->getMainLocation()?->parentLocationId;
-        } catch (Throwable) {
+            $mainLocationParentLocationId = ($nullsafeVariable2 = $event->getUserGroup()->contentInfo->getMainLocation()) ? $nullsafeVariable2->parentLocationId : null;
+        } catch (Throwable $exception) {
             $mainLocationParentLocationId = null;
         }
 
