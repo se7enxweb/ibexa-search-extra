@@ -7,8 +7,17 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 final class DeleteLocation
 {
     public function __construct(
-        public readonly int $locationId,
-        public readonly int $parentLocationId,
-        public readonly int $contentId,
+        /**
+         * @readonly
+         */
+        public int $locationId,
+        /**
+         * @readonly
+         */
+        public int $parentLocationId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
     ) {}
 }

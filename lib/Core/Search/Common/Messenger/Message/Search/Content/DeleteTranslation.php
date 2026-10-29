@@ -7,7 +7,13 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Co
 final class DeleteTranslation
 {
     public function __construct(
-        public readonly int $contentId,
-        public readonly string $languageCode,
+        /**
+         * @readonly
+         */
+        public int $contentId,
+        /**
+         * @readonly
+         */
+        public string $languageCode,
     ) {}
 }

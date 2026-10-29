@@ -7,7 +7,13 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 final class CreateLocation
 {
     public function __construct(
-        public readonly int $locationId,
-        public readonly int $contentId,
+        /**
+         * @readonly
+         */
+        public int $locationId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
     ) {}
 }

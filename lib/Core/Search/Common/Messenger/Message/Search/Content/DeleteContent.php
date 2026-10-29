@@ -10,8 +10,17 @@ final class DeleteContent
      * @param int[] $locationIds
      */
     public function __construct(
-        public readonly int $contentId,
-        public readonly array $locationIds,
-        public readonly ?int $mainLocationParentLocationId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
+        /**
+         * @readonly
+         */
+        public array $locationIds,
+        /**
+         * @readonly
+         */
+        public ?int $mainLocationParentLocationId,
     ) {}
 }

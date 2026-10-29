@@ -7,9 +7,21 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 final class SwapLocation
 {
     public function __construct(
-        public readonly int $location1Id,
-        public readonly int $content1Id,
-        public readonly int $location2Id,
-        public readonly int $content2Id,
+        /**
+         * @readonly
+         */
+        public int $location1Id,
+        /**
+         * @readonly
+         */
+        public int $content1Id,
+        /**
+         * @readonly
+         */
+        public int $location2Id,
+        /**
+         * @readonly
+         */
+        public int $content2Id,
     ) {}
 }

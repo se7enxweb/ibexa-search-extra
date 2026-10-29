@@ -12,8 +12,14 @@ use Netgen\IbexaSearchExtra\Core\Search\Elasticsearch\DocumentMapper\BlockTransl
 class PageFieldMapper extends BlockTranslationFieldMapper
 {
     public function __construct(
-        private readonly FieldMapper $fieldMapper,
-        private readonly bool $isEnabled,
+        /**
+         * @readonly
+         */
+        private FieldMapper $fieldMapper,
+        /**
+         * @readonly
+         */
+        private bool $isEnabled,
     ) {}
 
     public function accept(Content $content, string $languageCode): bool

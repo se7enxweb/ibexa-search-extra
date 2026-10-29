@@ -7,7 +7,13 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Co
 final class CopyContent
 {
     public function __construct(
-        public readonly int $contentId,
-        public readonly int $versionNo,
+        /**
+         * @readonly
+         */
+        public int $contentId,
+        /**
+         * @readonly
+         */
+        public int $versionNo,
     ) {}
 }

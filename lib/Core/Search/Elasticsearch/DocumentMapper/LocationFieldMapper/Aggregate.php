@@ -46,7 +46,7 @@ class Aggregate extends LocationFieldMapper
 
         foreach ($this->mappers as $mapper) {
             if ($mapper->accept($location)) {
-                $fields = [...$fields, ...$mapper->mapFields($location)];
+                $fields = array_merge($fields, $mapper->mapFields($location));
             }
         }
 

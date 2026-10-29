@@ -7,6 +7,9 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Us
 final class UpdateUserGroup
 {
     public function __construct(
-        public readonly int $contentId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
     ) {}
 }

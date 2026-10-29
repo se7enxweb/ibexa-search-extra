@@ -30,10 +30,22 @@ class IndexPagesCommand extends Command
      * @param array<string, mixed> $sitesConfig
      */
     public function __construct(
-        private readonly ContentService $contentService,
-        private readonly SearchHandler $searchHandler,
-        private readonly PersistenceHandler $persistenceHandler,
-        private readonly array $sitesConfig,
+        /**
+         * @readonly
+         */
+        private ContentService $contentService,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private PersistenceHandler $persistenceHandler,
+        /**
+         * @readonly
+         */
+        private array $sitesConfig,
     ) {
         parent::__construct($this::$defaultName);
     }

@@ -22,10 +22,22 @@ use function str_repeat;
 class FullText extends CriterionVisitor
 {
     public function __construct(
-        private readonly Tokenizer $tokenizer,
-        private readonly Parser $parser,
-        private readonly ExtendedDisMax $generator,
-        private readonly Handler $contentTypeHandler,
+        /**
+         * @readonly
+         */
+        private Tokenizer $tokenizer,
+        /**
+         * @readonly
+         */
+        private Parser $parser,
+        /**
+         * @readonly
+         */
+        private ExtendedDisMax $generator,
+        /**
+         * @readonly
+         */
+        private Handler $contentTypeHandler,
     ) {}
 
     public function canVisit(Criterion $criterion): bool

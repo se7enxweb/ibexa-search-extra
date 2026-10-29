@@ -7,9 +7,21 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Tr
 final class Trash
 {
     public function __construct(
-        public readonly int $locationId,
-        public readonly int $parentLocationId,
-        public readonly int $contentId,
-        public readonly bool $isContentDeleted,
+        /**
+         * @readonly
+         */
+        public int $locationId,
+        /**
+         * @readonly
+         */
+        public int $parentLocationId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
+        /**
+         * @readonly
+         */
+        public bool $isContentDeleted,
     ) {}
 }

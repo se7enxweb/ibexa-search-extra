@@ -7,6 +7,9 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Co
 final class HideContent
 {
     public function __construct(
-        public readonly int $contentId,
+        /**
+         * @readonly
+         */
+        public int $contentId,
     ) {}
 }

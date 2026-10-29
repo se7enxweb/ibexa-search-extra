@@ -25,9 +25,18 @@ class FulltextMetaFieldMapper extends ContentTranslationFieldMapper
      * @param array<string, array<string>> $metaFieldMap
      */
     public function __construct(
-        private readonly ContentTypeHandler $contentTypeHandler,
-        private readonly FieldRegistry $fieldRegistry,
-        private readonly array $metaFieldMap,
+        /**
+         * @readonly
+         */
+        private ContentTypeHandler $contentTypeHandler,
+        /**
+         * @readonly
+         */
+        private FieldRegistry $fieldRegistry,
+        /**
+         * @readonly
+         */
+        private array $metaFieldMap,
     ) {}
 
     /**

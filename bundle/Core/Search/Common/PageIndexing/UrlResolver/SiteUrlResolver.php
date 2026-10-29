@@ -13,8 +13,14 @@ use Symfony\Component\Routing\RouterInterface;
 final class SiteUrlResolver extends UrlResolver
 {
     public function __construct(
-        private readonly RouterInterface $router,
-        private readonly ConfigResolver $configResolver,
+        /**
+         * @readonly
+         */
+        private RouterInterface $router,
+        /**
+         * @readonly
+         */
+        private ConfigResolver $configResolver,
     ) {}
 
     /**

@@ -7,6 +7,9 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 final class CopySubtree
 {
     public function __construct(
-        public readonly int $locationId,
+        /**
+         * @readonly
+         */
+        public int $locationId,
     ) {}
 }

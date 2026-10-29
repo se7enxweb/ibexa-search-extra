@@ -46,7 +46,7 @@ class Aggregate extends ContentFieldMapper
 
         foreach ($this->mappers as $mapper) {
             if ($mapper->accept($content)) {
-                $fields = [...$fields, ...$mapper->mapFields($content)];
+                $fields = array_merge($fields, $mapper->mapFields($content));
             }
         }
 

@@ -11,10 +11,22 @@ final class Config
      * @param array<string, array<int, string>> $fields
      */
     public function __construct(
-        private readonly string $siteaccess,
-        private readonly array $allowedContentTypes,
-        private readonly array $fields,
-        private readonly ?string $host,
+        /**
+         * @readonly
+         */
+        private string $siteaccess,
+        /**
+         * @readonly
+         */
+        private array $allowedContentTypes,
+        /**
+         * @readonly
+         */
+        private array $fields,
+        /**
+         * @readonly
+         */
+        private ?string $host,
     ) {
     }
 

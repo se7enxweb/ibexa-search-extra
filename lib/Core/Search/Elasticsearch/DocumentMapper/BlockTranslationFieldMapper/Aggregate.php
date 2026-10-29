@@ -46,7 +46,7 @@ class Aggregate extends BlockTranslationFieldMapper
 
         foreach ($this->mappers as $mapper) {
             if ($mapper->accept($content, $languageCode)) {
-                $fields = [...$fields, ...$mapper->mapFields($content, $languageCode)];
+                $fields = array_merge($fields, $mapper->mapFields($content, $languageCode));
             }
         }
 

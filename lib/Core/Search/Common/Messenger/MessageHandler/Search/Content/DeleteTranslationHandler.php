@@ -19,11 +19,26 @@ use function sprintf;
 final class DeleteTranslationHandler
 {
     public function __construct(
-        private readonly ContentHandler $contentHandler,
-        private readonly LocationHandler $locationHandler,
-        private readonly SearchHandler $searchHandler,
-        private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+        /**
+         * @readonly
+         */
+        private ContentHandler $contentHandler,
+        /**
+         * @readonly
+         */
+        private LocationHandler $locationHandler,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private ?LoggerInterface $logger = null
+    )
+    {
+        $this->logger = $logger ?? new NullLogger();
+    }
 
     public function __invoke(DeleteTranslation $message): void
     {

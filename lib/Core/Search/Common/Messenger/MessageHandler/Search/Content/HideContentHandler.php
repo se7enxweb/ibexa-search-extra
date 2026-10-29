@@ -11,8 +11,14 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\S
 final class HideContentHandler
 {
     public function __construct(
-        private readonly LocationHandler $locationHandler,
-        private readonly SubtreeIndexer $subtreeIndexer,
+        /**
+         * @readonly
+         */
+        private LocationHandler $locationHandler,
+        /**
+         * @readonly
+         */
+        private SubtreeIndexer $subtreeIndexer,
     ) {}
 
     public function __invoke(HideContent $message): void

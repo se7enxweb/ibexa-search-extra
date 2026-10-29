@@ -46,7 +46,7 @@ class Aggregate extends LocationTranslationFieldMapper
 
         foreach ($this->mappers as $mapper) {
             if ($mapper->accept($location, $languageCode)) {
-                $fields = [...$fields, ...$mapper->mapFields($location, $languageCode)];
+                $fields = array_merge($fields, $mapper->mapFields($location, $languageCode));
             }
         }
 

@@ -10,7 +10,10 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Location
 final class DeleteLocationHandler
 {
     public function __construct(
-        private readonly SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
     ) {}
 
     public function __invoke(DeleteLocation $message): void

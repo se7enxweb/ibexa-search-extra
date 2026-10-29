@@ -31,7 +31,10 @@ use Throwable;
 class UserEventSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private readonly MessageBusInterface $messageBus,
+        /**
+         * @readonly
+         */
+        private MessageBusInterface $messageBus,
     ) {}
 
     public static function getSubscribedEvents(): array

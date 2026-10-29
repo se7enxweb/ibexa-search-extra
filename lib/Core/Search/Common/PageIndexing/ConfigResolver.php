@@ -17,8 +17,14 @@ class ConfigResolver
      * @param array<string, mixed> $configuration
      */
     public function __construct(
-        private readonly LocationHandler $locationHandler,
-        private readonly array $configuration,
+        /**
+         * @readonly
+         */
+        private LocationHandler $locationHandler,
+        /**
+         * @readonly
+         */
+        private array $configuration,
     ) {}
 
     /**

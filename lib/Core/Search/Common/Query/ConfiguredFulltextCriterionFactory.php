@@ -10,7 +10,10 @@ use OutOfBoundsException;
 final class ConfiguredFulltextCriterionFactory
 {
     public function __construct(
-        private readonly array $boostConfiguration,
+        /**
+         * @readonly
+         */
+        private array $boostConfiguration,
     ) {
     }
 

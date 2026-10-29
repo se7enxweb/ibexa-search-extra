@@ -10,7 +10,10 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Trash\Tr
 final class TrashHandler
 {
     public function __construct(
-        private readonly SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
     ) {}
 
     public function __invoke(Trash $message): void

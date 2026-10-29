@@ -26,7 +26,10 @@ use const XML_TEXT_NODE;
 class NativeTextExtractor extends TextExtractor
 {
     public function __construct(
-        private readonly ConfigResolver $configResolver,
+        /**
+         * @readonly
+         */
+        private ConfigResolver $configResolver,
     ) {}
 
     /**

@@ -7,8 +7,17 @@ namespace Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\Lo
 final class MoveSubtree
 {
     public function __construct(
-        public readonly int $locationId,
-        public readonly int $oldParentLocationId,
-        public readonly int $newParentLocationId,
+        /**
+         * @readonly
+         */
+        public int $locationId,
+        /**
+         * @readonly
+         */
+        public int $oldParentLocationId,
+        /**
+         * @readonly
+         */
+        public int $newParentLocationId,
     ) {}
 }

@@ -12,7 +12,10 @@ use Symfony\Component\Messenger\MessageBusInterface;
 class SectionEventSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private readonly MessageBusInterface $messageBus,
+        /**
+         * @readonly
+         */
+        private MessageBusInterface $messageBus,
     ) {}
 
     public static function getSubscribedEvents(): array

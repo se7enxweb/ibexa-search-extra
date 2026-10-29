@@ -10,7 +10,10 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\U
 final class UnAssignUserFromUserGroupHandler
 {
     public function __construct(
-        private readonly UserContentWithLocationIndexer $userContentWithLocationIndexer,
+        /**
+         * @readonly
+         */
+        private UserContentWithLocationIndexer $userContentWithLocationIndexer,
     ) {}
 
     public function __invoke(UnAssignUserFromUserGroup $message): void

@@ -10,7 +10,10 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\User\Del
 final class DeleteUserGroupHandler
 {
     public function __construct(
-        private readonly SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
     ) {}
 
     public function __invoke(DeleteUserGroup $message): void

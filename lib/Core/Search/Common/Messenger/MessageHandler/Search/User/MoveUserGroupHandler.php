@@ -16,10 +16,22 @@ use function sprintf;
 final class MoveUserGroupHandler
 {
     public function __construct(
-        private readonly ContentHandler $contentHandler,
-        private readonly SubtreeIndexer $subtreeIndexer,
-        private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+        /**
+         * @readonly
+         */
+        private ContentHandler $contentHandler,
+        /**
+         * @readonly
+         */
+        private SubtreeIndexer $subtreeIndexer,
+        /**
+         * @readonly
+         */
+        private ?LoggerInterface $logger = null
+    )
+    {
+        $this->logger = $logger ?? new NullLogger();
+    }
 
     public function __invoke(MoveUserGroup $message): void
     {

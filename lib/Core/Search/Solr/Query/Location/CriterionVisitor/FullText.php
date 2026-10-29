@@ -12,7 +12,10 @@ use function sprintf;
 
 final class FullText extends CriterionVisitor
 {
-    public function __construct(private readonly ContentFullText $innerVisitor) {}
+    public function __construct(/**
+     * @readonly
+     */
+    private ContentFullText $innerVisitor) {}
 
     public function canVisit(Criterion $criterion): bool
     {

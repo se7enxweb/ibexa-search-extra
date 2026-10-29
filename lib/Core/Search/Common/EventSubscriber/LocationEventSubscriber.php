@@ -28,7 +28,10 @@ use Symfony\Component\Messenger\MessageBusInterface;
 class LocationEventSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private readonly MessageBusInterface $messageBus,
+        /**
+         * @readonly
+         */
+        private MessageBusInterface $messageBus,
     ) {}
 
     public static function getSubscribedEvents(): array

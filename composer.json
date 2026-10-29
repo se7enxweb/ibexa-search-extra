@@ -1,5 +1,5 @@
 {
-    "name": "netgen/ibexa-search-extra",
+    "name": "se7enxweb/ibexa-search-extra",
     "description": "Netgen's extra search bits for Ibexa CMS",
     "type": "ibexa-bundle",
     "license": "GPL-2.0-only",
@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.0",
         "ext-json": "*",
         "ext-dom": "*",
         "ext-libxml": "*",
@@ -18,6 +18,9 @@
         "ibexa/core": "^4.6",
         "symfony/messenger": "^5.4",
         "symfony/proxy-manager-bridge": "^5.4"
+    },
+    "replace": {
+        "netgen/ibexa-search-extra": "self.version"
     },
     "require-dev": {
         "ibexa/fieldtype-richtext": "^4.5",

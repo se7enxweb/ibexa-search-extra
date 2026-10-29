@@ -15,11 +15,26 @@ final class TextResolver
     private array $cache = [];
 
     public function __construct(
-        private readonly UrlResolver $urlResolver,
-        private readonly SourceFetcher $sourceFetcher,
-        private readonly TextExtractor $textExtractor,
-        private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+        /**
+         * @readonly
+         */
+        private UrlResolver $urlResolver,
+        /**
+         * @readonly
+         */
+        private SourceFetcher $sourceFetcher,
+        /**
+         * @readonly
+         */
+        private TextExtractor $textExtractor,
+        /**
+         * @readonly
+         */
+        private ?LoggerInterface $logger = null
+    )
+    {
+        $this->logger = $logger ?? new NullLogger();
+    }
 
     /**
      * @return array<string, array<int, string>>

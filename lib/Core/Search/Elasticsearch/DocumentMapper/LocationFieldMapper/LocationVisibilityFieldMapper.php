@@ -13,7 +13,10 @@ use Netgen\IbexaSearchExtra\Core\Search\Elasticsearch\DocumentMapper\LocationFie
 final class LocationVisibilityFieldMapper extends LocationFieldMapper
 {
     public function __construct(
-        private readonly ContentHandler $contentHandler,
+        /**
+         * @readonly
+         */
+        private ContentHandler $contentHandler,
     ) {
     }
 

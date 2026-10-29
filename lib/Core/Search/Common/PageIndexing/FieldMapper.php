@@ -14,9 +14,18 @@ use Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing\Exception\MissingCon
 final class FieldMapper
 {
     public function __construct(
-        private readonly TextResolver $textResolver,
-        private readonly ContentTypeHandler $contentTypeHandler,
-        private readonly ConfigResolver $configResolver,
+        /**
+         * @readonly
+         */
+        private TextResolver $textResolver,
+        /**
+         * @readonly
+         */
+        private ContentTypeHandler $contentTypeHandler,
+        /**
+         * @readonly
+         */
+        private ConfigResolver $configResolver,
     ) {}
 
     /**

@@ -16,14 +16,38 @@ use function iterator_to_array;
 class DocumentFactory implements DocumentFactoryInterface
 {
     public function __construct(
-        private readonly DocumentFactoryInterface $innerDocumentFactory,
-        private readonly ContentHandler $contentHandler,
-        private readonly ContentFieldMapper $contentFieldMapper,
-        private readonly LocationFieldMapper $locationFieldMapper,
-        private readonly ContentTranslationFieldMapper $contentTranslationFieldMapper,
-        private readonly LocationTranslationFieldMapper $locationTranslationFieldMapper,
-        private readonly BlockFieldMapper $blockFieldMapper,
-        private readonly BlockTranslationFieldMapper $blockTranslationMapper,
+        /**
+         * @readonly
+         */
+        private DocumentFactoryInterface $innerDocumentFactory,
+        /**
+         * @readonly
+         */
+        private ContentHandler $contentHandler,
+        /**
+         * @readonly
+         */
+        private ContentFieldMapper $contentFieldMapper,
+        /**
+         * @readonly
+         */
+        private LocationFieldMapper $locationFieldMapper,
+        /**
+         * @readonly
+         */
+        private ContentTranslationFieldMapper $contentTranslationFieldMapper,
+        /**
+         * @readonly
+         */
+        private LocationTranslationFieldMapper $locationTranslationFieldMapper,
+        /**
+         * @readonly
+         */
+        private BlockFieldMapper $blockFieldMapper,
+        /**
+         * @readonly
+         */
+        private BlockTranslationFieldMapper $blockTranslationMapper,
     ) {}
 
     public function fromContent(Content $content): Iterator
@@ -31,7 +55,7 @@ class DocumentFactory implements DocumentFactoryInterface
         $result = $this->innerDocumentFactory->fromContent($content);
 
         /** @var \Ibexa\Contracts\Elasticsearch\Mapping\ContentDocument[] $documents */
-        $documents = iterator_to_array($result);
+        $documents = iterator_to_array(is_array($result) ? new \ArrayIterator($result) : $result);
 
         foreach ($documents as $document) {
             $contentFields = $this->contentFieldMapper->mapFields($content);
@@ -39,13 +63,7 @@ class DocumentFactory implements DocumentFactoryInterface
             $blockFields = $this->blockFieldMapper->mapFields($content);
             $blockTranslationDependentFields = $this->blockTranslationMapper->mapFields($content, $document->languageCode);
 
-            $document->fields = [
-                ...$document->fields,
-                ...$contentFields,
-                ...$contentTranslationDependentFields,
-                ...$blockFields,
-                ...$blockTranslationDependentFields,
-            ];
+            $document->fields = array_merge(is_array($document->fields) ? $document->fields : iterator_to_array($document->fields), $contentFields, $contentTranslationDependentFields, $blockFields, $blockTranslationDependentFields);
         }
 
         return new ArrayIterator($documents);
@@ -59,7 +77,7 @@ class DocumentFactory implements DocumentFactoryInterface
         $result = $this->innerDocumentFactory->fromLocation($location, $content);
 
         /** @var \Ibexa\Contracts\Elasticsearch\Mapping\LocationDocument[] $documents */
-        $documents = iterator_to_array($result);
+        $documents = iterator_to_array(is_array($result) ? new \ArrayIterator($result) : $result);
 
         foreach ($documents as $document) {
             $locationFields = $this->locationFieldMapper->mapFields($location);
@@ -67,13 +85,7 @@ class DocumentFactory implements DocumentFactoryInterface
             $blockFields = $this->blockFieldMapper->mapFields($content);
             $blockTranslationDependentFields = $this->blockTranslationMapper->mapFields($content, $document->languageCode);
 
-            $document->fields = [
-                ...$document->fields,
-                ...$locationFields,
-                ...$locationTranslationDependentFields,
-                ...$blockFields,
-                ...$blockTranslationDependentFields,
-            ];
+            $document->fields = array_merge(is_array($document->fields) ? $document->fields : iterator_to_array($document->fields), $locationFields, $locationTranslationDependentFields, $blockFields, $blockTranslationDependentFields);
         }
 
         return new ArrayIterator($documents);

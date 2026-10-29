@@ -16,10 +16,22 @@ use function sprintf;
 final class AssignSectionHandler
 {
     public function __construct(
-        private readonly ContentHandler $contentHandler,
-        private readonly SearchHandler $searchHandler,
-        private readonly LoggerInterface $logger = new NullLogger(),
-    ) {}
+        /**
+         * @readonly
+         */
+        private ContentHandler $contentHandler,
+        /**
+         * @readonly
+         */
+        private SearchHandler $searchHandler,
+        /**
+         * @readonly
+         */
+        private ?LoggerInterface $logger = null
+    )
+    {
+        $this->logger = $logger ?? new NullLogger();
+    }
 
     public function __invoke(AssignSection $message): void
     {
