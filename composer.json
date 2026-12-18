@@ -1,5 +1,5 @@
 {
-    "name": "netgen/ibexa-search-extra",
+    "name": "se7enxweb/ibexa-search-extra",
     "description": "Netgen's extra search bits for Ibexa CMS",
     "type": "ibexa-bundle",
     "license": "GPL-2.0-only",
@@ -10,21 +10,21 @@
         }
     ],
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.4",
         "ext-json": "*",
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-curl": "*",
-        "ibexa/core": "^5.0",
-        "symfony/messenger": "^7.3",
+        "ibexa/core": "~6.0.x-dev",
+        "symfony/messenger": "^8.1",
         "symfony/proxy-manager-bridge": "^6.4"
     },
     "require-dev": {
-        "ibexa/fieldtype-richtext": "^5.0",
-        "ibexa/solr": "^5.0",
-        "ibexa/test-core": "5.0.x-dev",
+        "ibexa/fieldtype-richtext": "~6.0.x-dev",
+        "ibexa/solr": "~6.0.x-dev",
+        "ibexa/test-core": "~6.0.x-dev",
         "phpunit/phpunit": "^9.6",
-        "symfony/phpunit-bridge": "^8.0",
+        "symfony/phpunit-bridge": "^8.1",
         "matthiasnoback/symfony-dependency-injection-test": "^5.1",
         "behat/behat": "^3.29",
         "friends-of-behat/mink-extension": "^2.7"
@@ -49,12 +49,10 @@
             "Netgen\\IbexaSearchExtraBundle\\Tests\\": "tests/bundle"
         }
     },
-    "extra": {
-        "branch-alias": {
-            "dev-ibexa5": "4.1-dev"
-        }
-    },
     "scripts": {
         "test": "@php vendor/bin/phpunit --colors=always"
+    },
+    "replace": {
+        "netgen/ibexa-search-extra": "*"
     }
 }
