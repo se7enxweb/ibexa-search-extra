@@ -16,8 +16,7 @@
         "ext-libxml": "*",
         "ext-curl": "*",
         "ibexa/core": "~6.0.x-dev",
-        "symfony/messenger": "^8.1",
-        "symfony/proxy-manager-bridge": "^6.4"
+        "symfony/messenger": "^8.1"
     },
     "require-dev": {
         "ibexa/fieldtype-richtext": "~6.0.x-dev",
@@ -53,6 +52,11 @@
         "test": "@php vendor/bin/phpunit --colors=always"
     },
     "replace": {
-        "netgen/ibexa-search-extra": "*"
+        "netgen/ibexa-search-extra": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "5.0.x-dev"
+        }
     }
 }
