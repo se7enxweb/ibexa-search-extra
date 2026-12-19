@@ -15,13 +15,13 @@
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-curl": "*",
-        "ibexa/core": "~6.0.x-dev",
+        "ibexa/core": "^6.0",
         "symfony/messenger": "^8.1"
     },
     "require-dev": {
-        "ibexa/fieldtype-richtext": "~6.0.x-dev",
-        "ibexa/solr": "~6.0.x-dev",
-        "ibexa/test-core": "~6.0.x-dev",
+        "ibexa/fieldtype-richtext": "^6.0",
+        "ibexa/solr": "^6.0",
+        "ibexa/test-core": "^6.0",
         "phpunit/phpunit": "^9.6",
         "symfony/phpunit-bridge": "^8.1",
         "matthiasnoback/symfony-dependency-injection-test": "^5.1",
