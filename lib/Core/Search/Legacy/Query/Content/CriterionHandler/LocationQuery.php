@@ -71,7 +71,7 @@ final class LocationQuery extends CriterionHandler
                 't2.id = t3.contentobject_id',
             )
             ->where(
-                $subSelect->expr()->andX(
+                $subSelect->expr()->and(
                     $condition,
                     $subSelect->expr()->eq(
                         't2.status',

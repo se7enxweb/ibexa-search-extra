@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Common\CriterionHandler;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\ParameterType;
@@ -203,7 +204,7 @@ final class ContentName extends CriterionHandler
             case Operator::IN:
                 return $subQueryBuilder->expr()->in(
                     $column,
-                    $queryBuilder->createNamedParameter($criterion->value, Connection::PARAM_STR_ARRAY),
+                    $queryBuilder->createNamedParameter($criterion->value, ArrayParameterType::STRING),
                 );
 
             case Operator::GT:

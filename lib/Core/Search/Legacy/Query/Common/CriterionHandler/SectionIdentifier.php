@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Common\CriterionHandler;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -59,7 +60,7 @@ final class SectionIdentifier extends CriterionHandler
 
         return $queryBuilder->expr()->in(
             'c.section_id',
-            $queryBuilder->createNamedParameter($ids, Connection::PARAM_INT_ARRAY),
+            $queryBuilder->createNamedParameter($ids, ArrayParameterType::INTEGER),
         );
     }
 }
