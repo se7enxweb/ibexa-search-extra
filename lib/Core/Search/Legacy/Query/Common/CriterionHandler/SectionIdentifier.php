@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Common\CriterionHandler;
 
 use Doctrine\DBAL\Connection;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Persistence\Content\Section\Handler as SectionHandler;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface;
@@ -24,9 +25,12 @@ final class SectionIdentifier extends CriterionHandler
      */
     protected $sectionHandler;
 
-    public function __construct(Connection $connection, SectionHandler $sectionHandler)
-    {
-        parent::__construct($connection);
+    public function __construct(
+        Connection $connection,
+        SectionHandler $sectionHandler,
+        JoinedTablesTracker $joinedTablesTracker
+    ) {
+        parent::__construct($connection, $joinedTablesTracker);
 
         $this->sectionHandler = $sectionHandler;
     }

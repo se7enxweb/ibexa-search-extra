@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Common\CriterionHandler;
 
 use Doctrine\DBAL\Connection;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Types\Types;
 use Ibexa\Contracts\Core\Persistence\Content\ObjectState\Handler as ObjectStateHandler;
@@ -26,9 +27,12 @@ final class ObjectStateIdentifier extends CriterionHandler
      */
     protected $objectStateHandler;
 
-    public function __construct(Connection $connection, ObjectStateHandler $objectStateHandler)
-    {
-        parent::__construct($connection);
+    public function __construct(
+        Connection $connection,
+        ObjectStateHandler $objectStateHandler,
+        JoinedTablesTracker $joinedTablesTracker
+    ) {
+        parent::__construct($connection, $joinedTablesTracker);
 
         $this->objectStateHandler = $objectStateHandler;
     }

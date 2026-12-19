@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Content\CriterionHandler;
 
 use Doctrine\DBAL\Connection;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Types\Types;
 use Ibexa\Contracts\Core\Persistence\Content\ContentInfo;
@@ -28,9 +29,12 @@ final class LocationQuery extends CriterionHandler
      */
     private $locationCriteriaConverter;
 
-    public function __construct(Connection $connection, CriteriaConverter $locationCriteriaConverter)
-    {
-        parent::__construct($connection);
+    public function __construct(
+        Connection $connection,
+        CriteriaConverter $locationCriteriaConverter,
+        JoinedTablesTracker $joinedTablesTracker
+    ) {
+        parent::__construct($connection, $joinedTablesTracker);
 
         $this->locationCriteriaConverter = $locationCriteriaConverter;
     }

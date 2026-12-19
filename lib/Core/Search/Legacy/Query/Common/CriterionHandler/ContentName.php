@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Netgen\IbexaSearchExtra\Core\Search\Legacy\Query\Common\CriterionHandler;
 
 use Doctrine\DBAL\Connection;
+use Ibexa\Core\Persistence\Doctrine\JoinedTablesTracker;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Ibexa\Contracts\Core\Persistence\Content\Language\Handler as LanguageHandler;
@@ -29,9 +30,12 @@ final class ContentName extends CriterionHandler
 {
     protected LanguageHandler $languageHandler;
 
-    public function __construct(Connection $connection, LanguageHandler $languageHandler)
-    {
-        parent::__construct($connection);
+    public function __construct(
+        Connection $connection,
+        LanguageHandler $languageHandler,
+        JoinedTablesTracker $joinedTablesTracker
+    ) {
+        parent::__construct($connection, $joinedTablesTracker);
 
         $this->languageHandler = $languageHandler;
     }
