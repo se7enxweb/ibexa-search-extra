@@ -8,13 +8,14 @@ use Ibexa\FieldTypeRichText\FieldType\RichText\SearchField;
 use Netgen\IbexaSearchExtra\Core\FieldType\RichText\Indexable as IndexableRichText;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Definition;
 
 class RichTextIndexablePass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        $enabled = $container->getParameter('netgen_ibexa_search_extra.indexable_field_type.ezrichtext.enabled');
-        $shortTextLimit = $container->getParameter('netgen_ibexa_search_extra.indexable_field_type.ezrichtext.short_text_limit');
+        $enabled = $container->getParameter('netgen_ibexa_search_extra.indexable_field_type.ibexa_richtext.enabled');
+        $shortTextLimit = $container->getParameter('netgen_ibexa_search_extra.indexable_field_type.ibexa_richtext.short_text_limit');
 
         if ($enabled === true) {
             $this->redefineIndexableImplementation($container, $shortTextLimit);
@@ -23,11 +24,9 @@ class RichTextIndexablePass implements CompilerPassInterface
 
     private function redefineIndexableImplementation(ContainerBuilder $container, $shortTextLimit): void
     {
-        $definition = $container->findDefinition(SearchField::class);
-
-        $definition->setClass(IndexableRichText::class);
-        $definition->setArgument(0, $shortTextLimit);
-        $definition->addTag('ibexa.field_type.indexable', ['alias' => 'ezrichtext']);
+        $definition = new Definition(IndexableRichText::class);
+        $definition->addArgument($shortTextLimit);
+        $definition->addTag('ibexa.field_type.indexable', ['alias' => 'ibexa_richtext']);
 
         $container->setDefinition(SearchField::class, $definition);
     }

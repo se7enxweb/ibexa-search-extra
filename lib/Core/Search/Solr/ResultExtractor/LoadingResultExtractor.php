@@ -9,16 +9,18 @@ use Ibexa\Contracts\Core\Persistence\Content\Handler as ContentHandler;
 use Ibexa\Contracts\Core\Persistence\Content\Location;
 use Ibexa\Contracts\Core\Persistence\Content\Location\Handler as LocationHandler;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
+use Ibexa\Contracts\Core\Repository\Values\Content\Query\Spellcheck;
 use Ibexa\Contracts\Core\Repository\Values\Content\Search\SearchResult as APISearchResult;
-use IBexa\Contracts\Solr\ResultExtractor\AggregationResultExtractor;
-use IBexa\Solr\Gateway\EndpointRegistry;
-use IBexa\Solr\Query\FacetFieldVisitor;
-use IBexa\Solr\ResultExtractor as BaseResultExtractor;
+use Ibexa\Contracts\Solr\ResultExtractor\AggregationResultExtractor;
+use Ibexa\Solr\Gateway\EndpointRegistry;
+use Ibexa\Solr\ResultExtractor as BaseResultExtractor;
 use Netgen\IbexaSearchExtra\API\Values\Content\Search\SearchResult;
 use Netgen\IbexaSearchExtra\API\Values\Content\Search\Suggestion;
 use Netgen\IbexaSearchExtra\API\Values\Content\Search\WordSuggestion;
 use Netgen\IbexaSearchExtra\Core\Search\Solr\ResultExtractor;
 use RuntimeException;
+use stdClass;
+
 use function array_key_exists;
 use function count;
 use function get_object_vars;
@@ -39,7 +41,6 @@ final class LoadingResultExtractor extends ResultExtractor
         ContentHandler $contentHandler,
         LocationHandler $locationHandler,
         BaseResultExtractor $nativeResultExtractor,
-        FacetFieldVisitor $facetBuilderVisitor,
         AggregationResultExtractor $aggregationResultExtractor,
         EndpointRegistry $endpointRegistry
     ) {
@@ -47,7 +48,7 @@ final class LoadingResultExtractor extends ResultExtractor
         $this->locationHandler = $locationHandler;
         $this->nativeResultExtractor = $nativeResultExtractor;
 
-        parent::__construct($facetBuilderVisitor, $aggregationResultExtractor, $endpointRegistry);
+        parent::__construct($aggregationResultExtractor, $endpointRegistry);
     }
 
     /**
@@ -56,7 +57,7 @@ final class LoadingResultExtractor extends ResultExtractor
      * @throws \RuntimeException If search $hit could not be handled
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
      */
-    public function extractHit($hit)
+    public function extractHit($hit): ContentInfo|Location
     {
         if ($hit->document_type_id === 'content') {
             return $this->contentHandler->loadContentInfo($hit->content_id_id);
@@ -67,21 +68,21 @@ final class LoadingResultExtractor extends ResultExtractor
         }
 
         throw new RuntimeException(
-            "Extracting documents of type '{$hit->document_type_id}' is not handled.",
+            sprintf("Extracting documents of type '%s' is not handled.", $hit->document_type_id),
         );
     }
 
     protected function extractSearchResult(
-        $data,
-        array $facetBuilders = [],
+        stdClass $data,
         array $aggregations = [],
-        array $languageFilter = []
+        array $languageFilter = [],
+        ?Spellcheck $spellcheck = null,
     ): APISearchResult {
         $searchResult = $this->nativeResultExtractor->extract(
             $data,
-            $facetBuilders,
             $aggregations,
             $languageFilter,
+            $spellcheck,
         );
         $searchResult = new SearchResult(get_object_vars($searchResult));
         $this->replaceExtractedValuesByLoadedValues($searchResult);
@@ -170,7 +171,7 @@ final class LoadingResultExtractor extends ResultExtractor
         foreach ($contentIdList as $contentId) {
             try {
                 $contentInfoList[$contentId] = $this->contentHandler->loadContentInfo($contentId);
-            } catch (NotFoundException $e) {
+            } catch (NotFoundException) {
                 // do nothing
             }
         }
@@ -194,7 +195,7 @@ final class LoadingResultExtractor extends ResultExtractor
         foreach ($locationIdList as $locationId) {
             try {
                 $locationList[$locationId] = $this->locationHandler->load($locationId);
-            } catch (NotFoundException $e) {
+            } catch (NotFoundException) {
                 // do nothing
             }
         }

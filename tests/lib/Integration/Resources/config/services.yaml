@@ -1,3 +1,9 @@
+parameters:
+    netgen_ibexa_search_extra.fulltext.meta_fields: []
+    netgen_ibexa_search_extra.fulltext.boost: []
+    netgen_ibexa_search_extra.page_indexing.configuration: []
+    netgen_ibexa_search_extra.page_indexing.enabled: false
+
 services:
     netgen_test.ibexa_search_extra.solr.subdocument_mapper.content:
         class: Netgen\IbexaSearchExtra\Tests\Integration\Implementation\Solr\SubdocumentMapper\TestContentSubdocumentMapper
@@ -21,16 +27,6 @@ services:
             - '@ibexa.api.persistence_handler'
         tags:
             - { name: kernel.event_subscriber }
-
-    Symfony\Component\EventDispatcher\EventDispatcher:
-        calls:
-            - ['addSubscriber', ['@netgen_test.ibexa_search_extra.solr.event_subscriber.child_updates_parent']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\ContentEventSubscriber']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\LocationEventSubscriber']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\ObjectStateEventSubscriber']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\SectionEventSubscriber']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\TrashEventSubscriber']]
-            - ['addSubscriber', ['@Ibexa\Core\Search\Common\EventSubscriber\UserEventSubscriber']]
 
     netgen_test.ibexa_search_extra.solr.field_mapper.content:
         class: Netgen\IbexaSearchExtra\Tests\Integration\Implementation\Solr\FieldMapper\TestContentFieldMapper
@@ -96,3 +92,6 @@ services:
                 'Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\Message\Search\User\UpdateUser': ['@Netgen\IbexaSearchExtra\Core\Search\Common\Messenger\MessageHandler\Search\User\UpdateUserHandler']
 
     netgen.ibexa_search_extra.asynchronous_indexing.messenger.bus: '@netgen_test.ibexa_search_extra.asynchronous_indexing.messenger.bus'
+
+    Ibexa\Bundle\Core\Routing\UrlAliasRouter:
+        class: Netgen\IbexaSearchExtra\Tests\Integration\Implementation\Stubs\RouterStub

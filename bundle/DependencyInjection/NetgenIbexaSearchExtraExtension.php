@@ -10,9 +10,10 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader;
 use Symfony\Component\HttpKernel\DependencyInjection\Extension;
-
 use Symfony\Component\Yaml\Yaml;
+
 use function array_key_exists;
+use function file_get_contents;
 
 class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtensionInterface
 {
@@ -45,6 +46,10 @@ class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtens
         if (array_key_exists('IbexaSolrBundle', $activatedBundlesMap)) {
             $loader->load('search/solr_services.yaml');
             $this->loadBundleSolrEngine($container);
+        }
+
+        if (array_key_exists('IbexaElasticsearchBundle', $activatedBundlesMap)) {
+            $loader->load('search/elasticsearch_services.yaml');
         }
 
         $loader->load('search/common.yaml');
@@ -82,12 +87,13 @@ class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtens
     private function processExtensionConfiguration(array $configs, ContainerBuilder $container): void
     {
         $configuration = $this->getConfiguration($configs, $container);
-
         $configuration = $this->processConfiguration($configuration, $configs);
-
         $this->processIndexableFieldTypeConfiguration($configuration, $container);
         $this->processSearchResultExtractorConfiguration($configuration, $container);
         $this->processAsynchronousIndexingConfiguration($configuration, $container);
+        $this->processFullTextBoostConfiguration($configuration, $container);
+        $this->processUsePageIndexingConfiguration($configuration, $container);
+        $this->processPageIndexingConfiguration($configuration, $container);
     }
 
     private function processSearchResultExtractorConfiguration(array $configuration, ContainerBuilder $container): void
@@ -101,12 +107,12 @@ class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtens
     private function processIndexableFieldTypeConfiguration(array $configuration, ContainerBuilder $container): void
     {
         $container->setParameter(
-            'netgen_ibexa_search_extra.indexable_field_type.ezrichtext.enabled',
-            $configuration['indexable_field_type']['ezrichtext']['enabled'],
+            'netgen_ibexa_search_extra.indexable_field_type.ibexa_richtext.enabled',
+            $configuration['indexable_field_type']['ibexa_richtext']['enabled'],
         );
         $container->setParameter(
-            'netgen_ibexa_search_extra.indexable_field_type.ezrichtext.short_text_limit',
-            $configuration['indexable_field_type']['ezrichtext']['short_text_limit'],
+            'netgen_ibexa_search_extra.indexable_field_type.ibexa_richtext.short_text_limit',
+            $configuration['indexable_field_type']['ibexa_richtext']['short_text_limit'],
         );
     }
 
@@ -115,6 +121,40 @@ class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtens
         $container->setParameter(
             'netgen_ibexa_search_extra.use_asynchronous_indexing',
             $configuration['use_asynchronous_indexing'],
+        );
+    }
+
+    private function processFullTextBoostConfiguration(array $configuration, ContainerBuilder $container): void
+    {
+        $container->setParameter(
+            'netgen_ibexa_search_extra.fulltext.boost',
+            $configuration['fulltext']['boost'] ?? [],
+        );
+
+        $container->setParameter(
+            'netgen_ibexa_search_extra.fulltext.meta_fields',
+            $configuration['fulltext']['meta_fields'] ?? [],
+        );
+    }
+
+    private function processUsePageIndexingConfiguration(array $configuration, ContainerBuilder $container): void
+    {
+        $container->setParameter(
+            'netgen_ibexa_search_extra.use_page_indexing',
+            $configuration['use_page_indexing'],
+        );
+    }
+
+    private function processPageIndexingConfiguration(array $configuration, ContainerBuilder $container): void
+    {
+        $container->setParameter(
+            'netgen_ibexa_search_extra.page_indexing.configuration',
+            $configuration['page_indexing']['sites'] ?? [],
+        );
+
+        $container->setParameter(
+            'netgen_ibexa_search_extra.page_indexing.enabled',
+            $configuration['page_indexing']['enabled'] ?? false,
         );
     }
 }
