@@ -29,7 +29,8 @@
         "symfony/phpunit-bridge": "^7.2",
         "matthiasnoback/symfony-dependency-injection-test": "^4.1",
         "behat/behat": "^3.6.1",
-        "friends-of-behat/mink-extension": "^2.4"
+        "friends-of-behat/mink-extension": "^2.4",
+        "se7enxweb/test-core": "^4.6.33.1"
     },
     "conflict": {
         "symfony/cache": "5.0.11 || 5.1.3"
