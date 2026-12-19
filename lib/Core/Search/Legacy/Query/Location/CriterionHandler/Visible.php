@@ -28,7 +28,7 @@ class Visible extends CriterionHandler
         $expr = $queryBuilder->expr();
 
         if ($isVisible) {
-            return $expr->andX(
+            return $expr->and(
                 $expr->eq(
                     't.is_hidden',
                     $queryBuilder->createNamedParameter(0, ParameterType::INTEGER),
@@ -44,7 +44,7 @@ class Visible extends CriterionHandler
             );
         }
 
-        return $expr->orX(
+        return $expr->or(
             $expr->eq(
                 't.is_hidden',
                 $queryBuilder->createNamedParameter(1, ParameterType::INTEGER),
