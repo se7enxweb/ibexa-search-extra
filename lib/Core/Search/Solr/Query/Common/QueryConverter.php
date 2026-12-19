@@ -88,6 +88,19 @@ class QueryConverter extends BaseQueryConverter
             }
         }
 
+        // The spellcheck of the core API, as the Solr bundle's NativeQueryConverter sends it. The parameters
+        // below override defaults of this bundle's spellcheck configuration that the core result extractor does
+        // not expect: it reads the first collation as a string, without collation tests or a result limit.
+        if ($query->spellcheck !== null) {
+            $params['spellcheck'] = 'true';
+            $params['spellcheck.q'] = $query->spellcheck->getQuery();
+            $params['spellcheck.count'] = 1;
+            $params['spellcheck.collate'] = 'true';
+            $params['spellcheck.collateExtendedResults'] = 'false';
+            $params['spellcheck.maxCollationTries'] = 0;
+            $params['spellcheck.maxResultsForSuggest'] = 2147483647;
+        }
+
         if ($query->query instanceof FulltextSpellcheck) {
             $spellcheckQuery = $query->query->getSpellcheckQuery();
 
