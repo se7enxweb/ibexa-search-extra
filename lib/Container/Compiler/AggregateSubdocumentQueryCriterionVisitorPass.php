@@ -32,10 +32,17 @@ final class AggregateSubdocumentQueryCriterionVisitorPass implements CompilerPas
         $this->registerMappers($aggregateDefinition, $mapperIds);
     }
 
+    /**
+     * The aggregate takes its visitors as its constructor argument (Solr 4.6.33 and later have no addVisitor()).
+     */
     private function registerMappers(Definition $definition, array $visitorIds): void
     {
+        $visitors = [];
+
         foreach (array_keys($visitorIds) as $id) {
-            $definition->addMethodCall('addVisitor', [new Reference($id)]);
+            $visitors[] = new Reference($id);
         }
+
+        $definition->setArgument(0, $visitors);
     }
 }
