@@ -20,6 +20,7 @@
         "symfony/proxy-manager-bridge": "^6.4"
     },
     "require-dev": {
+        "se7enxweb/rest": "^5.0.11",
         "ibexa/fieldtype-richtext": "^5.0",
         "ibexa/solr": "^5.0",
         "ibexa/test-core": "5.0.x-dev",
