@@ -15,7 +15,7 @@
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-curl": "*",
-        "ibexa/core": "^5.0",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.3",
         "symfony/messenger": "^7.3",
         "symfony/proxy-manager-bridge": "^6.4"
     },
