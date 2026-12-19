@@ -1,7 +1,7 @@
 services:
     Ibexa\Bundle\Solr\ApiLoader\SolrEngineFactory:
         arguments:
-            $repositoryConfigurationProvider: '@Ibexa\Bundle\Core\ApiLoader\RepositoryConfigurationProvider'
+            $repositoryConfigurationProvider: '@Ibexa\Core\Base\Container\ApiLoader\RepositoryConfigurationProvider'
             $defaultConnection: "%ibexa.solr.default_connection%"
             $searchEngineClass: Netgen\IbexaSearchExtra\Core\Search\Solr\Handler
             $gatewayRegistry: '@Ibexa\Solr\Gateway\GatewayRegistry'
