@@ -63,7 +63,7 @@ class ContentName extends SortClauseHandler
             'c',
             Gateway::CONTENT_NAME_TABLE,
             $tableAlias,
-            $query->expr()->and(
+            (string) $query->expr()->and(
                 $query->expr()->eq('c.id', $tableAlias . '.contentobject_id'),
                 $query->expr()->eq('c.current_version', $tableAlias . '.content_version'),
                 $this->getLanguageCondition($query, $languageSettings, $tableAlias),
