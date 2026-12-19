@@ -15,12 +15,12 @@
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-curl": "*",
-        "ibexa/core": "^6.0",
-        "symfony/messenger": "^8.1"
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
+        "se7enxweb/synergy": "~8.2.4"
     },
     "require-dev": {
-        "ibexa/fieldtype-richtext": "^6.0",
-        "ibexa/solr": "^6.0",
+        "se7enxweb/fieldtype-richtext": "^6.0.0.1",
+        "se7enxweb/solr": "^6.0.0.1",
         "ibexa/test-core": "^6.0",
         "phpunit/phpunit": "^9.6",
         "symfony/phpunit-bridge": "^8.1",
