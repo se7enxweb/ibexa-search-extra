@@ -1194,13 +1194,8 @@
     </lst>
   </updateProcessor>
 
-  <!-- The update.autoCreateFields property can be turned to false to disable schemaless mode -->
-  <updateRequestProcessorChain name="add-unknown-fields-to-the-schema" default="${update.autoCreateFields:true}"
-           processor="uuid,remove-blank,field-name-mutating,parse-boolean,parse-long,parse-double,parse-date,add-schema-fields">
-    <processor class="solr.LogUpdateProcessorFactory"/>
-    <processor class="solr.DistributedUpdateProcessorFactory"/>
-    <processor class="solr.RunUpdateProcessorFactory"/>
-  </updateRequestProcessorChain>
+  <!-- The schemaless "add-unknown-fields-to-the-schema" update chain is removed, as the Solr bundle's
+       generate-solr-config.sh does: its remove-blank processor dropped empty fields such as an empty content_name_s. -->
 
   <!-- Deduplication
 
