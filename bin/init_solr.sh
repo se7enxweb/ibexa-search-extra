@@ -3,8 +3,8 @@
 SOLR_VERSION=${SOLR_VERSION:-'8.11.2'}
 SOLR_VERSION_SHORT=${SOLR_VERSION%.*}
 
-default_config_files[1]='vendor/ibexa/solr/src/lib/Resources/config/solr/schema.xml'
-default_config_files[2]='vendor/ibexa/solr/src/lib/Resources/config/solr/language-fieldtypes.xml'
+default_config_files[1]='vendor/se7enxweb/solr/src/lib/Resources/config/solr/schema.xml'
+default_config_files[2]='vendor/se7enxweb/solr/src/lib/Resources/config/solr/language-fieldtypes.xml'
 default_config_files[3]="tests/lib/Resources/config/search/solr/${SOLR_VERSION_SHORT}/solrconfig.xml"
 default_config_files[4]='tests/lib/Resources/config/search/solr/custom-fields-types.xml'
 
@@ -290,7 +290,7 @@ download
 
 if [ "$SOLR_CLOUD" = "no" ]; then
     config_template_dir="${SOLR_INSTALL_DIR}/server/${SOLR_HOME}/template"
-    "$SCRIPT_DIR"/../vendor/ibexa/solr/bin/generate-solr-config.sh \
+    "$SCRIPT_DIR"/../vendor/se7enxweb/solr/bin/generate-solr-config.sh \
             --solr-install-dir="${SOLR_INSTALL_DIR}" \
             --solr-version="${SOLR_VERSION}" \
             --destination-dir="${config_template_dir}"
