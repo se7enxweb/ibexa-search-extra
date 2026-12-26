@@ -13,6 +13,11 @@ jobs:
         runs-on: ubuntu-latest
         env:
             extensions: pdo_sqlite
+            # The dependencies this release line supports include versions
+            # that Packagist's advisory list now blocks (lcobucci/jwt 4,
+            # guzzle 6). Blocking is switched off for the test install in CI
+            # only; projects installing this package are unaffected.
+            COMPOSER_NO_SECURITY_BLOCKING: 1
 
         strategy:
             fail-fast: false
@@ -143,9 +148,10 @@ jobs:
                       regression: 'regression'
 
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-java@v1
+            - uses: actions/checkout@v4
+            - uses: actions/setup-java@v4
               with:
+                  distribution: temurin
                   java-version: 8
             - uses: shivammathur/setup-php@v2
               with:
