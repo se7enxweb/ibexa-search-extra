@@ -31,6 +31,11 @@
             <exclude>vendor/ibexa/core/tests/integration/Core/Repository/Filtering</exclude>
             <exclude>vendor/ibexa/core/tests/integration/Core/Repository/SearchServiceTest.php</exclude>
             <exclude>vendor/ibexa/core/tests/integration/Core/Repository/SearchServiceLocationTest.php</exclude>
+            <!-- ibexa/core 4.5 (the last 4.5 release is 4.5.7) parses an empty multilingual
+                 selection setting with simplexml_load_string(''), which raises a warning
+                 while the fixture content type is created. Fixed in ibexa/core 4.6; the
+                 3.6 line runs this test against 4.6. -->
+            <exclude>vendor/ibexa/core/tests/integration/Core/Repository/SearchService/Aggregation/Field/SelectionTermAggregationTest.php</exclude>
         </testsuite>
     </testsuites>
     <filter>
