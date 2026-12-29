@@ -13,6 +13,7 @@ use Ibexa\Core\Search\Legacy\Content\Common\Gateway\CriterionHandler;
 use Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\ContentId as ContentIdCriterion;
 use RuntimeException;
 use function reset;
+use function sprintf;
 
 /**
  * @see \Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\ContentId
@@ -49,7 +50,8 @@ final class ContentId extends CriterionHandler
                 );
 
             case Operator::BETWEEN:
-                return $this->dbPlatform->getBetweenExpression(
+                return sprintf(
+                    '(%s BETWEEN %s AND %s)',
                     $column,
                     $queryBuilder->createNamedParameter($criterion->value[0], ParameterType::INTEGER),
                     $queryBuilder->createNamedParameter($criterion->value[1], ParameterType::INTEGER),

@@ -14,6 +14,7 @@ use Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\LocationId as Loc
 use RuntimeException;
 
 use function reset;
+use function sprintf;
 
 /**
  * @see \Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\LocationId
@@ -50,7 +51,8 @@ final class LocationId extends CriterionHandler
                 );
 
             case Operator::BETWEEN:
-                return $this->dbPlatform->getBetweenExpression(
+                return sprintf(
+                    '(%s BETWEEN %s AND %s)',
                     $column,
                     $queryBuilder->createNamedParameter($criterion->value[0], ParameterType::INTEGER),
                     $queryBuilder->createNamedParameter($criterion->value[1], ParameterType::INTEGER),

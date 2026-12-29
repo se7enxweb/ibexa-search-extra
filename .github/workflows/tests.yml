@@ -5,12 +5,13 @@ on:
         branches:
             - 'master'
             - '[0-9].[0-9]+'
+            - 'ibexa6'
     pull_request: ~
 
 jobs:
     tests:
         name: ${{ matrix.php }} ${{ matrix.coverage }} ${{ matrix.engine }} ${{ matrix.solr_version }} ${{ matrix.regression }} ${{ matrix.core_setup }}
-        runs-on: "ubuntu-22.04"
+        runs-on: "ubuntu-24.04"
         env:
             extensions: pdo_sqlite
 
@@ -18,135 +19,100 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - php: '8.3'
+                    - php: '8.4'
                       coverage: 'unit'
                       config: 'phpunit.xml'
-                    - php: '8.3'
+                    - php: '8.4'
+                      coverage: 'integration'
+                      engine: 'legacy'
+                      config: 'phpunit-integration-legacy.xml'
+                    - php: '8.5'
+                      coverage: 'unit'
+                      config: 'phpunit.xml'
+                    - php: '8.5'
+                      coverage: 'integration'
+                      engine: 'legacy'
+                      config: 'phpunit-integration-legacy.xml'
+                    - php: '8.6'
+                      coverage: 'unit'
+                      config: 'phpunit.xml'
+                    - php: '8.6'
                       coverage: 'integration'
                       engine: 'legacy'
                       config: 'phpunit-integration-legacy.xml'
 
-                    - php: '8.3'
+                    - php: '8.4'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-integration-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
+                      core_setup: 'dedicated'
+
+                    - php: '8.5'
+                      coverage: 'integration'
+                      engine: 'solr'
+                      config: 'phpunit-integration-solr.xml'
+                      solr_version: '10.0.0'
                       solr_cores: 'collection1'
                       core_setup: 'single'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-integration-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       core_setup: 'dedicated'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-integration-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       core_setup: 'shared'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-integration-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       solr_cloud: 'yes'
                       core_setup: 'cloud'
 
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       solr_cores: 'collection1'
                       core_setup: 'single'
                       regression: 'regression'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       core_setup: 'dedicated'
                       regression: 'regression'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '7.7.3'
+                      solr_version: '10.0.0'
                       core_setup: 'shared'
                       regression: 'regression'
-                    - php: '8.3'
+                    - php: '8.5'
                       coverage: 'integration'
                       engine: 'solr'
                       config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '7.7.3'
-                      solr_cloud: 'yes'
-                      core_setup: 'cloud'
-                      regression: 'regression'
-
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-integration-solr.xml'
-                      solr_version: '8.11.2'
-                      solr_cores: 'collection1'
-                      core_setup: 'single'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-integration-solr.xml'
-                      solr_version: '8.11.2'
-                      core_setup: 'dedicated'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-integration-solr.xml'
-                      solr_version: '8.11.2'
-                      core_setup: 'shared'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-integration-solr.xml'
-                      solr_version: '8.11.2'
-                      solr_cloud: 'yes'
-                      core_setup: 'cloud'
-
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '8.11.2'
-                      solr_cores: 'collection1'
-                      core_setup: 'single'
-                      regression: 'regression'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '8.11.2'
-                      core_setup: 'dedicated'
-                      regression: 'regression'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '8.11.2'
-                      core_setup: 'shared'
-                      regression: 'regression'
-                    - php: '8.3'
-                      coverage: 'integration'
-                      engine: 'solr'
-                      config: 'phpunit-core-integration-legacy-solr.xml'
-                      solr_version: '8.11.2'
+                      solr_version: '10.0.0'
                       solr_cloud: 'yes'
                       core_setup: 'cloud'
                       regression: 'regression'
 
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-java@v1
+            - uses: actions/checkout@v4
+            - uses: actions/setup-java@v4
               with:
-                  java-version: 8
+                  distribution: 'temurin'
+                  java-version: 21
+              if: matrix.solr_version
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
@@ -155,6 +121,20 @@ jobs:
             - run: composer --version
             - run: composer validate --strict
             - run: composer update --prefer-dist
+            # the official image instead of archive.apache.org, which often ends the connection
+            - name: Get Solr
+              run: |
+                  case "${SOLR_VERSION}" in
+                      10.0.0 ) digest='84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0' ;;
+                      * ) echo "No image for Solr ${SOLR_VERSION}"; exit 1 ;;
+                  esac
+                  mkdir -p "__solr/${SOLR_VERSION}"
+                  set -o pipefail
+                  docker run --rm --user root --entrypoint tar "solr:${SOLR_VERSION}@sha256:${digest}" -C /opt/solr -c . \
+                      | tar -x -C "__solr/${SOLR_VERSION}" --no-same-owner
+              env:
+                  SOLR_VERSION: ${{ matrix.solr_version }}
+              if: matrix.solr_version
             - run: ./bin/init_solr.sh
               env:
                   SOLR_VERSION: ${{ matrix.solr_version }}

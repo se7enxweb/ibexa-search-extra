@@ -18,17 +18,23 @@ use Ibexa\Core\Search\Legacy\Content\Common\Gateway\CriterionHandler;
 use Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\ContentName as ContentNameCriterion;
 use RuntimeException;
 
-use function addcslashes;
 use function count;
 use function reset;
 use function sprintf;
 use function str_replace;
+use function strtr;
 
 /**
  * @see \Netgen\IbexaSearchExtra\API\Values\Content\Query\Criterion\ContentName
  */
 final class ContentName extends CriterionHandler
 {
+    /**
+     * The escape character as an SQL text. The condition has to name it: only MySQL and PostgreSQL take a backslash
+     * by default, SQLite, Oracle and SQL Server know no escape character of their own.
+     */
+    private const LIKE_ESCAPE = "'!'";
+
     protected LanguageHandler $languageHandler;
 
     public function __construct(
@@ -179,7 +185,7 @@ final class ContentName extends CriterionHandler
     /**
      * Returns the given $string prepared for use in SQL LIKE clause.
      *
-     * LIKE clause wildcards '%' and '_' contained in the given $string will be escaped.
+     * LIKE clause wildcards '%' and '_' contained in the given $string will be escaped with {@see LIKE_ESCAPE}.
      *
      * @param $string
      *
@@ -187,7 +193,7 @@ final class ContentName extends CriterionHandler
      */
     protected function prepareLikeString($string): string
     {
-        $string = addcslashes($string, '%_');
+        $string = strtr($string, ['!' => '!!', '%' => '!%', '_' => '!_']);
 
         return str_replace('*', '%', $string);
     }
@@ -219,7 +225,8 @@ final class ContentName extends CriterionHandler
                 );
 
             case Operator::BETWEEN:
-                return $this->dbPlatform->getBetweenExpression(
+                return sprintf(
+                    '(%s BETWEEN %s AND %s)',
                     $column,
                     $queryBuilder->createNamedParameter($criterion->value[0], ParameterType::STRING),
                     $queryBuilder->createNamedParameter($criterion->value[1], ParameterType::STRING),
@@ -231,6 +238,7 @@ final class ContentName extends CriterionHandler
                 return $subQueryBuilder->expr()->like(
                     $column,
                     $queryBuilder->createNamedParameter($string, ParameterType::STRING),
+                    self::LIKE_ESCAPE,
                 );
 
             default:
