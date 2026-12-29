@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit
-        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         bootstrap="./tests/bootstrap.php" colors="true"
-        convertErrorsToExceptions="true"
-        convertNoticesToExceptions="true"
-        convertWarningsToExceptions="true"
 >
-    <coverage>
+    <source>
         <include>
             <directory>./bundle</directory>
             <directory>./lib</directory>
         </include>
-    </coverage>
+    </source>
     <php>
         <env name="setupFactory" value="Netgen\IbexaSearchExtra\Tests\Integration\SetupFactory\Solr"/>
         <env name="CORES_SETUP" value="dedicated"/>

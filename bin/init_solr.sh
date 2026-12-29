@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 
-SOLR_VERSION=${SOLR_VERSION:-'8.11.2'}
+SOLR_VERSION=${SOLR_VERSION:-'10.0.0'}
 SOLR_VERSION_SHORT=${SOLR_VERSION%.*}
 
-default_config_files[1]='vendor/ibexa/solr/src/lib/Resources/config/solr/schema.xml'
-default_config_files[2]='vendor/ibexa/solr/src/lib/Resources/config/solr/language-fieldtypes.xml'
+if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+    default_config_files[1]='vendor/se7enxweb/solr/src/lib/Resources/config/solr/managed-schema.xml'
+    default_config_files[4]='tests/lib/Resources/config/search/solr/10.0/custom-fields-types-solr9.xml'
+else
+    default_config_files[1]='vendor/se7enxweb/solr/src/lib/Resources/config/solr/schema.xml'
+    default_config_files[4]='tests/lib/Resources/config/search/solr/custom-fields-types.xml'
+fi
+default_config_files[2]='vendor/se7enxweb/solr/src/lib/Resources/config/solr/language-fieldtypes.xml'
 default_config_files[3]="tests/lib/Resources/config/search/solr/${SOLR_VERSION_SHORT}/solrconfig.xml"
-default_config_files[4]='tests/lib/Resources/config/search/solr/custom-fields-types.xml'
 
 default_cores[0]='core0'
 default_cores[1]='core1'
@@ -36,6 +41,9 @@ SOLR_CLOUD=${SOLR_CLOUD:-'no'}
 INSTALL_DIR="${SOLR_DIR}/${SOLR_VERSION}"
 HOME_DIR="${INSTALL_DIR}/server/${SOLR_HOME}"
 TEMPLATE_DIR="${HOME_DIR}/template"
+if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+    TEMPLATE_DIR="${TEMPLATE_DIR}/conf"
+fi
 START_SCRIPT="./${INSTALL_DIR}/bin/solr"
 ZOOKEEPER_CLI_SCRIPT="./${INSTALL_DIR}/server/scripts/cloud-scripts/zkcli.sh"
 ZOOKEEPER_HOST=""
@@ -48,8 +56,13 @@ fi
 download() {
     case ${SOLR_VERSION} in
         # PS!!: Append versions and don't remove old once, kernel uses this script!
-        7.7.3|8.11.2 )
+        10.0.0 )
+            url="https://archive.apache.org/dist/solr/solr/${SOLR_VERSION}/solr-${SOLR_VERSION}.tgz"
+            checksum='825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82'
+            ;;
+        8.11.2 )
             url="https://archive.apache.org/dist/lucene/solr/${SOLR_VERSION}/solr-${SOLR_VERSION}.tgz"
+            checksum='22fedcc0090eda72c3c5a5ea769c93adaf7d92c5c4479993f009ef0b9d42de5bd2ed1e0565ca01f3428587d8a3836286aa3017aab157050f2bd5bc3482fdebaa'
             ;;
         *)
             echo "Version '${SOLR_VERSION}' is not supported or not valid"
@@ -68,9 +81,18 @@ download() {
         if [ ! -f ${installation_archive_file} ] ; then
             echo "Installation archive ${archive_file_name} does not exist"
             echo "Downloading Solr from ${url}..."
-            curl -o ${installation_archive_file} ${url}
+            # the server often ends the connection: go on with the part that is there
+            local attempt=1
+            until curl -fsSL -C - -o ${installation_archive_file}.part ${url} ; do
+                [ ${attempt} -lt 20 ] || exit_on_error "Couldn't download ${url}"
+                attempt=$((attempt + 1))
+                sleep 10
+            done
+            mv ${installation_archive_file}.part ${installation_archive_file}
             echo 'Downloaded'
         fi
+
+        echo "${checksum}  ${installation_archive_file}" | sha512sum -c - || exit_on_error "Wrong checksum of ${installation_archive_file}"
 
         echo "Extracting from installation archive ${archive_file_name}..."
         create_dir ${INSTALL_DIR}
@@ -108,7 +130,7 @@ create_dir() {
     local dir_name=$1
 
     if [ ! -d ${dir_name} ] ; then
-        mkdir ${dir_name} || exit_on_error "Couldn't create directory '${dir_name}'"
+        mkdir -p ${dir_name} || exit_on_error "Couldn't create directory '${dir_name}'"
         echo "Created directory '${dir_name}'"
     fi
 }
@@ -140,7 +162,12 @@ solr_run() {
     echo "Running with version ${SOLR_VERSION} in standalone mode"
     echo "Starting solr on port ${SOLR_PORT}..."
 
-    ./${SOLR_INSTALL_DIR}/bin/solr -p ${SOLR_PORT} -s ${SOLR_HOME} -Dsolr.disable.shardsWhitelist=true || exit_on_error "Can't start Solr"
+    if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+        # The cloud is the default since Solr 10
+        ./${SOLR_INSTALL_DIR}/bin/solr start --user-managed -p ${SOLR_PORT} --solr-home ${SOLR_HOME} || exit_on_error "Can't start Solr"
+    else
+        ./${SOLR_INSTALL_DIR}/bin/solr -p ${SOLR_PORT} -s ${SOLR_HOME} -Dsolr.disable.shardsWhitelist=true || exit_on_error "Can't start Solr"
+    fi
 
     echo "Started"
 
@@ -165,7 +192,11 @@ solr_create_core() {
     core_name=$1
     config_dir=$2
 
-    ./${SOLR_INSTALL_DIR}/bin/solr create_core -p ${SOLR_PORT} -c ${core_name} -d ${config_dir} || exit_on_error "Can't create core"
+    if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+        ./${SOLR_INSTALL_DIR}/bin/solr create -c ${core_name} -d "$(pwd)/${config_dir}" --solr-url "http://localhost:${SOLR_PORT}" || exit_on_error "Can't create core"
+    else
+        ./${SOLR_INSTALL_DIR}/bin/solr create_core -p ${SOLR_PORT} -c ${core_name} -d ${config_dir} || exit_on_error "Can't create core"
+    fi
 }
 
 solr_cloud_configure_nodes() {
@@ -201,13 +232,18 @@ solr_cloud_start_nodes() {
     for node in "${SOLR_NODES[@]}" ; do
         local IFS=':'; read node_name node_port <<< "${node}"
         local node_dir="${HOME_DIR}/${node_name}"
+        local start_options="-cloud -s ${node_dir} -p ${node_port} -V"
+        if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+            start_options="--solr-home ${node_dir} -p ${node_port} --verbose"
+        fi
+        unset IFS
 
         if [[ ! ${ZOOKEEPER_HOST} ]] ; then
-            ${START_SCRIPT} start -cloud -s ${node_dir} -p ${node_port} -V || exit_on_error "Can't start node '${node_name}'"
+            ${START_SCRIPT} start ${start_options} || exit_on_error "Can't start node '${node_name}'"
             # start script default
             ZOOKEEPER_HOST="localhost:$((node_port+1000))"
         else
-            ${START_SCRIPT} start -cloud -s ${node_dir} -p ${node_port} -z "${ZOOKEEPER_HOST}" -V || exit_on_error "Can't start node '${node_name}'"
+            ${START_SCRIPT} start ${start_options} -z "${ZOOKEEPER_HOST}" || exit_on_error "Can't start node '${node_name}'"
         fi
     done
 }
@@ -238,7 +274,11 @@ solr_cloud_configure_collection() {
 }
 
 solr_cloud_upload_collection_configuration() {
-    ${ZOOKEEPER_CLI_SCRIPT} -zkhost "${ZOOKEEPER_HOST}" -cmd upconfig -confname ${SOLR_CONFIGURATION_NAME} -confdir ${TEMPLATE_DIR} || exit_on_error "Can't upload configuration to Zookeeper"
+    if [[ "${SOLR_VERSION}" =~ ^10\. ]]; then
+        ${START_SCRIPT} zk upconfig -z "${ZOOKEEPER_HOST}" -n ${SOLR_CONFIGURATION_NAME} -d ${TEMPLATE_DIR} || exit_on_error "Can't upload configuration to Zookeeper"
+    else
+        ${ZOOKEEPER_CLI_SCRIPT} -zkhost "${ZOOKEEPER_HOST}" -cmd upconfig -confname ${SOLR_CONFIGURATION_NAME} -confdir ${TEMPLATE_DIR} || exit_on_error "Can't upload configuration to Zookeeper"
+    fi
     echo "Uploaded configuration to Zookeeper"
 }
 
@@ -262,7 +302,6 @@ solr_cloud_create_collection() {
         "collection.configName=${SOLR_CONFIGURATION_NAME}"
         "createNodeSet=${nodes}"
         "shards=${shards}"
-        "maxShardsPerNode=${SOLR_MAX_SHARDS_PER_NODE}"
         "replicationFactor=${SOLR_REPLICATION_FACTOR}"
         "router.name=compositeId"
         "numShards=${shards_count}"
@@ -270,6 +309,9 @@ solr_cloud_create_collection() {
         "wt=json"
         "indent=on"
     )
+    if [[ ! "${SOLR_VERSION}" =~ ^10\. ]]; then
+        parameters+=("maxShardsPerNode=${SOLR_MAX_SHARDS_PER_NODE}")
+    fi
 
     echo "Creating collection with parameters:"
     echo "$(IFS=$'\n'; echo "${parameters[*]}")"
@@ -289,8 +331,10 @@ solr_adapt_config_template() {
 download
 
 if [ "$SOLR_CLOUD" = "no" ]; then
-    config_template_dir="${SOLR_INSTALL_DIR}/server/${SOLR_HOME}/template"
-    "$SCRIPT_DIR"/../vendor/ibexa/solr/bin/generate-solr-config.sh \
+    config_template_dir="${TEMPLATE_DIR}"
+    # Solr 10 only asks the cores of this list
+    export ALLOW_URLS="localhost:${SOLR_PORT}/solr"
+    "$SCRIPT_DIR"/../vendor/se7enxweb/solr/bin/generate-solr-config.sh \
             --solr-install-dir="${SOLR_INSTALL_DIR}" \
             --solr-version="${SOLR_VERSION}" \
             --destination-dir="${config_template_dir}"
