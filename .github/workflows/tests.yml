@@ -124,11 +124,16 @@ jobs:
             # the official image instead of archive.apache.org, which often ends the connection
             - name: Get Solr
               run: |
-                  docker create --name solr "solr:${{ matrix.solr_version }}@${SOLR_DIGEST}"
-                  mkdir -p __solr
-                  docker cp "solr:/opt/solr-${{ matrix.solr_version }}" "__solr/${{ matrix.solr_version }}"
+                  case "${SOLR_VERSION}" in
+                      10.0.0 ) digest='84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0' ;;
+                      * ) echo "No image for Solr ${SOLR_VERSION}"; exit 1 ;;
+                  esac
+                  mkdir -p "__solr/${SOLR_VERSION}"
+                  set -o pipefail
+                  docker run --rm --user root --entrypoint tar "solr:${SOLR_VERSION}@sha256:${digest}" -C /opt/solr -c . \
+                      | tar -x -C "__solr/${SOLR_VERSION}" --no-same-owner
               env:
-                  SOLR_DIGEST: 'sha256:84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0'
+                  SOLR_VERSION: ${{ matrix.solr_version }}
               if: matrix.solr_version
             - run: ./bin/init_solr.sh
               env:
