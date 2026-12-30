@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\IbexaSearchExtraBundle\DependencyInjection;
 
+use Ibexa\Core\Persistence\Legacy\MongoDb\Storage;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -13,6 +14,7 @@ use Symfony\Component\HttpKernel\DependencyInjection\Extension;
 use Symfony\Component\Yaml\Yaml;
 
 use function array_key_exists;
+use function class_exists;
 use function file_get_contents;
 
 class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtensionInterface
@@ -41,6 +43,11 @@ class NetgenIbexaSearchExtraExtension extends Extension implements PrependExtens
 
         if (array_key_exists('IbexaLegacySearchEngineBundle', $activatedBundlesMap)) {
             $loader->load('search/legacy.yaml');
+
+            // An earlier core has no search on MongoDB
+            if (class_exists(Storage::class)) {
+                $loader->load('search/mongodb.yaml');
+            }
         }
 
         if (array_key_exists('IbexaSolrBundle', $activatedBundlesMap)) {
