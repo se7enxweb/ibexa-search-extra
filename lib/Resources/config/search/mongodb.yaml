@@ -1,0 +1,15 @@
+services:
+    netgen.ibexa_search_extra.mongodb.criterion_handler:
+        class: Netgen\IbexaSearchExtra\Core\Search\MongoDb\CriterionHandler
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\Content\Section\Handler'
+            - '@Ibexa\Core\Persistence\Legacy\Content\ObjectState\Handler'
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Search\FieldLanguages'
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Search\CriteriaConverter'
+        tags: [ibexa.mongodb.search.criterion_handler]
+
+    netgen.ibexa_search_extra.mongodb.sort_clause_handler:
+        class: Netgen\IbexaSearchExtra\Core\Search\MongoDb\SortClauseHandler
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Search\FieldLanguages'
+        tags: [ibexa.mongodb.search.sort_clause_handler]
