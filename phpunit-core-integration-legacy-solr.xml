@@ -72,14 +72,23 @@
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ContentService/CreateContentDraftInNewLanguageTest.php</exclude>
             <!-- limit of languages, no search -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ExtraLanguagesGuardTest.php</exclude>
-            <!-- reading and searching in many languages -->
+            <!-- reading and searching in many languages; run once in the core with Solr 10: passes, except that the order of the languages in a search is not proven there -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ExtraLanguagesReadingTest.php</exclude>
             <!-- stored texts, no search -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/FourByteCharactersTest.php</exclude>
-            <!-- languages of loaded and found content -->
+            <!-- languages of loaded and found content; run once in the core with Solr 10: passes -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/PrioritizedLanguagesTest.php</exclude>
-            <!-- wildcards in searched texts -->
+            <!-- special characters in searched texts; run once in the core with Solr 10: a content name with a square bracket or a backslash is not found, a part of a field value is not searched, users cannot be searched by login or email -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchedTextWithWildcardsTest.php</exclude>
+            <!-- Excluding because every test in these needs IbexaTestCore of se7enxweb/test-core and a database that the setup of this package does not create. None of them tests a search; they run in the core's own suite, phpunit-integration.xml -->
+            <!-- deleting a translation while others write, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Command/DeleteContentTranslationCommandTest.php</exclude>
+            <!-- expired passwords, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Command/ExpireUserPasswordsCommandTest.php</exclude>
+            <!-- shifted dates, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Command/UpdateTimestampsToUTCCommandTest.php</exclude>
+            <!-- files in the database, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/IO/ClusterTableTest.php</exclude>
             <!-- Excluding because overridden locally -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchServiceTest.php</exclude>
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchServiceLocationTest.php</exclude>
