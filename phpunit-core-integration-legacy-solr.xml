@@ -63,6 +63,23 @@
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/MVC/Symfony/Controller/Content/PreviewControllerScopeRestoreTest.php</exclude>
             <!-- Excluding because it needs the translation test service of the kernel test setup, which this Solr setup does not load -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/TranslationTest.php</exclude>
+            <!-- Excluding because these extend IbexaKernelTestCase of se7enxweb/test-core, which this package does not require: PHPUnit stops while loading them -->
+            <!-- generated database migrations, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/GeneratedMigrationTest.php</exclude>
+            <!-- cache after emptying the trash, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Persistence/Cache/EmptyTrashTest.php</exclude>
+            <!-- drafts, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ContentService/CreateContentDraftInNewLanguageTest.php</exclude>
+            <!-- limit of languages, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ExtraLanguagesGuardTest.php</exclude>
+            <!-- reading and searching in many languages -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ExtraLanguagesReadingTest.php</exclude>
+            <!-- stored texts, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/FourByteCharactersTest.php</exclude>
+            <!-- languages of loaded and found content -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/PrioritizedLanguagesTest.php</exclude>
+            <!-- wildcards in searched texts -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchedTextWithWildcardsTest.php</exclude>
             <!-- Excluding because overridden locally -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchServiceTest.php</exclude>
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/SearchServiceLocationTest.php</exclude>
