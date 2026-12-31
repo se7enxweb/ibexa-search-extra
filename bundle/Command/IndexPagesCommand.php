@@ -12,6 +12,7 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Query;
 use Ibexa\Contracts\Core\Repository\Values\Filter\Filter;
 use Ibexa\Contracts\Core\Search\Handler as SearchHandler;
 use Netgen\IbexaSearchExtra\Core\Search\Common\PageIndexing\Exception\PageUnavailableException;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Input\InputInterface;
@@ -21,6 +22,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use function count;
 use function explode;
 
+#[AsCommand(
+    name: 'netgen-search-extra:index-pages',
+    description: 'Indexes full page renders for accurate search of composite content',
+)]
 class IndexPagesCommand extends Command
 {
     protected static $defaultName = 'netgen-search-extra:index-pages';
