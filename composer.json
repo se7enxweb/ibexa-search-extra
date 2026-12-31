@@ -27,6 +27,7 @@
         "se7enxweb/http-cache": "^6.0.0.1",
         "se7enxweb/rest": "^6.0.0.1",
         "se7enxweb/solr": "^6.0.0.1",
+        "league/flysystem-memory": "^3.0",
         "phpunit/phpunit": "^11.5",
         "symfony/phpunit-bridge": "^8.1",
         "matthiasnoback/symfony-dependency-injection-test": "^6.0"
