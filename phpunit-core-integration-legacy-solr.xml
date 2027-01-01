@@ -66,8 +66,12 @@
             <!-- Excluding because these extend IbexaKernelTestCase of se7enxweb/test-core, which this package does not require: PHPUnit stops while loading them -->
             <!-- generated database migrations, no search -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/GeneratedMigrationTest.php</exclude>
+            <!-- tables of Exponential in the database commands, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Doctrine/PlatformTablesCommandsTest.php</exclude>
             <!-- cache after emptying the trash, no search -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Persistence/Cache/EmptyTrashTest.php</exclude>
+            <!-- cache after deleting content, no search -->
+            <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Persistence/Cache/DeleteContentTest.php</exclude>
             <!-- drafts, no search -->
             <exclude>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/ContentService/CreateContentDraftInNewLanguageTest.php</exclude>
             <!-- limit of languages, no search -->
